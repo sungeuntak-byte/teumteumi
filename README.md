@@ -38,7 +38,9 @@ AI가 초안을 순식간에 써 주는 시대입니다. 만드는 속도가 빨
 
 ## 1분이면 온몸을 챙깁니다
 
-25분마다 1분, 앉은 자리에서 그림을 보며 따라 하면 됩니다.
+25분마다 1분, 앉은 자리에서 **홈트하듯 그림을 보며 따라 하면** 됩니다. 귀여운 그림과 함께 움직이다 보면 **몸이 가벼워지고 기분도 좋아집니다.**
+
+함께 움직일 사람은 **여성과 남성 가운데 고를 수 있습니다.**
 
 | | |
 |---|---|
@@ -118,7 +120,9 @@ AI can now draft in seconds. The faster things are made, **the more it matters t
 
 ## One minute, from your back to your eyes
 
-Every 25 minutes, follow the pictures for one minute without leaving your chair.
+Every 25 minutes, follow along for one minute without leaving your chair, just like a home workout video. **Moving together with the cheerful characters can lift your mood as well as loosen your body.**
+
+You can choose **a woman or a man** to move with you.
 
 - **Back**: straighten up, clasp your hands behind your head, then turn and lean to each side
 - **Neck**: turn slowly from side to side, then lift your shoulders toward your ears and let them drop
