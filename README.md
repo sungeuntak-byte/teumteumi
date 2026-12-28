@@ -40,7 +40,7 @@ AI가 초안을 순식간에 써 주는 시대입니다. 만드는 속도가 빨
 
 25분마다 1분, 앉은 자리에서 **홈트하듯 그림을 보며 따라 하면** 됩니다. 귀여운 그림과 함께 움직이다 보면 **몸이 가벼워지고 기분도 좋아집니다.**
 
-함께 움직일 사람은 **여성과 남성 가운데 고를 수 있습니다.**
+그림 속 사람은 **여성과 남성 가운데 고를 수 있습니다.**
 
 | | |
 |---|---|
@@ -52,19 +52,21 @@ AI가 초안을 순식간에 써 주는 시대입니다. 만드는 속도가 빨
 - **어깨**: 위로, 뒤로, 앞으로 이어 가며 크게 돌립니다.
 - **손목·다리**: 팔다리를 뻗어 손목과 발끝을 당겼다가 폅니다.
 - **눈·심호흡**: 먼 산을 바라보며 깊이 숨을 쉽니다.
+- **일어나기**: 일어서서 몸 전체를 쭉 펴고 물 한 모금을 마십니다. 자리로 돌아와 「일 시작」을 누르면 다음 시간이 시작됩니다.
 
 ## 내게 맞는 알림을 고르세요
 
-<img src="images/start.png" width="380" alt="시작 화면에서 함께 움직일 사람과 소리, 작은 창을 고르는 모습">
+<img src="images/start.png" width="380" alt="시작 화면에서 사용하는 사람과 쉬는 시간, 소리를 고르는 모습">
 
-일하는 동안에는 화면 속 사람도 조금씩 구부정해집니다. 내 자세를 떠올리게 하는 거울입니다.
+일하는 동안에는 책상 앞에 앉은 화면 속 사람도 조금씩 구부정해집니다. 쉴 시간에 「좋아!」를 누르면 **사무실이 걷히고 꽃이 핀 풀밭**이 펼쳐집니다.
 
-- **함께 움직일 사람**: 시작 버튼 아래에서 여성과 남성 가운데 고릅니다.
+- **쉬는 시간**: 가볍게(약 1분), 여유롭게(약 2분), 충분히(약 3분) 가운데 고릅니다.
+- **사용하는 사람**: 여성과 남성 가운데 고르면 그 사람으로 그림이 바뀝니다.
 - **조용한 사무실이라면**: 쉴 시간이 되면 크롬 탭의 아이콘이 주황빛으로 바뀌고 천천히 기지개를 켭니다. (기본값)
 - **소리가 필요하다면**: 시작 버튼 아래에서 「작게」나 「크게」를 누릅니다.
 - **창을 여러 개 띄워 둔다면**: 「다른 창 위에 띄우기」를 누르면 작은 창이 맨 위에 떠 있습니다.
 
-쉬는 간격과 시간, 동작, 알림 문구는 「내게 맞추기」에서 바꿀 수 있습니다. 그대로 쓰셔도 충분합니다.
+쉬는 간격과 동작, 알림 문구는 「내게 맞추기」에서 바꿀 수 있습니다. 그대로 쓰셔도 충분합니다.
 
 ## 알아 두실 점
 
@@ -129,10 +131,12 @@ You can choose **a woman or a man** to move with you.
 - **Shoulders**: roll them up, back and forward in wide circles
 - **Wrists and legs**: stretch out, then flex your wrists and toes
 - **Eyes and breath**: look at the distant mountain and breathe deeply
+- **Stand up**: stretch your whole body and have a sip of water. The next work session begins only when you come back and press 일 시작 (Start work)
 
 ## Choose the reminder that suits you
 
-- **Choose who moves with you**: pick 여성 (woman) or 남성 (man) below the Start button
+- **Choose the person**: pick 여성 (woman) or 남성 (man) below the Start button
+- **Choose how long to rest**: 가볍게 (light, about 1 minute), 여유롭게 (relaxed, about 2) or 충분히 (full, about 3)
 - **For a quiet office**: when it is time to rest, the icon in the browser tab turns orange and slowly stretches (default)
 - **If you need sound**: choose 작게 (soft) or 크게 (loud) below the Start button
 - **If you keep many windows open**: press 다른 창 위에 띄우기 to keep a small window on top
