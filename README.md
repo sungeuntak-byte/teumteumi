@@ -1,5 +1,7 @@
 # 틈틈이 쉼표
 
+한국어 | [English](#english)
+
 **오래 앉아 일하는 나와 내 곁의 사람들을 위한 1분 휴식 타이머**
 
 [![틈틈이 쉼표](images/cover.png)](https://sungeuntak-byte.github.io/teumteumi/)
@@ -72,3 +74,65 @@ AI가 초안을 순식간에 써 주는 시대입니다. 만드는 속도가 빨
 ---
 
 만든 사람: TSE · 글꼴: Pretendard, 고운바탕 (SIL Open Font License 1.1)
+
+---
+
+<a id="english"></a>
+
+# Teumteumi Shimpyo: A Comma in Your Day
+
+**A one-minute break timer for those of us who sit all day, and for the people we care about**
+
+*Teumteumi* means "in the small gaps of the day," and *shimpyo* is a comma, literally a "rest mark."
+
+### 👉 [Try it now](https://sungeuntak-byte.github.io/teumteumi/)
+
+Nothing to install and no sign-up. Open it in Chrome on your computer and press 시작 (Start). The app is in Korean, but the moving pictures are easy to follow.
+
+## Because I want us to stay well, together, for a long time
+
+When we are absorbed in work, hours slip by. Only when our shoulders ache and our eyes feel dry do we think, "I should have taken a break."
+
+I first made this to look after myself. Then I thought of my family, friends and colleagues who also spend most of the day in a chair. I keep refining and sharing it **in the hope that the people I care about will stay healthy.**
+
+So this timer does not nag. It reminds you gently, so that the thought feels like your own: "Oh, right. Time to rest."
+
+## Your body is working even while you sit
+
+At a computer we seem to be still, yet the neck drifts forward, the shoulders round and the back bends for hours. The wrist on the mouse and the eyes on the screen get no rest either. The longer one posture lasts, **the more strain builds up in our muscles and joints.**
+
+We rarely notice until it hurts. That is why **moving briefly and often, before the pain comes,** is worth more than one long rest after it.
+
+## What you see when you step back
+
+A break is more than a pause from work. It is also a chance **to see the work again.**
+
+Buried in a task, we miss the awkward sentence we just wrote, or the wrong turn we took at the beginning. Look away for a moment, and you come back able to see your work as someone else might. Rest gives you **a third perspective.**
+
+AI can now draft in seconds. The faster things are made, **the more it matters that a person checks and judges what is right.** Good review often begins with stepping back, not with staring at the screen longer.
+
+> One minute of rest does not slow your work down. It cares for your body and refreshes the way you see.
+
+## One minute, from your back to your eyes
+
+Every 25 minutes, follow the pictures for one minute without leaving your chair.
+
+- **Back**: straighten up and open your chest
+- **Neck**: turn slowly from side to side
+- **Shoulders**: roll them in wide circles
+- **Wrists and legs**: stretch out, then flex your wrists and toes
+- **Eyes and breath**: look at the distant mountain and breathe deeply
+
+## Choose the reminder that suits you
+
+- **For a quiet office**: a teacup in the browser tab fills up, then glows green and moves as if breathing (default)
+- **If you need sound**: choose 작게 (soft) or 크게 (loud) below the Start button
+- **If you keep many windows open**: press 다른 창 위에 띄우기 to keep a small window on top
+
+## Good to know
+
+- Your settings stay in your browser and are not sent anywhere.
+- These are light movements to help you rest, not medical treatment. If you feel pain, numbness or dizziness, please skip that movement.
+- The small window works in Chrome on a computer, and needs to be opened again each time you restart Chrome.
+
+Made by TSE · Fonts: Pretendard and Gowun Batang (SIL Open Font License 1.1)
