@@ -46,16 +46,19 @@ AI가 초안을 순식간에 써 주는 시대입니다. 만드는 속도가 빨
 | ![손목·다리](images/limb.png) | ![눈·심호흡](images/gaze.png) |
 
 - **허리**: 굽은 등을 곧게 펴고 가슴을 엽니다.
-- **목**: 고개를 좌우로 천천히 돌립니다.
-- **어깨**: 크게 원을 그리며 돌립니다.
+- **목**: 고개를 좌우로 천천히 돌리고, 귀가 어깨에 가까워지게 기울입니다.
+- **어깨**: 어깨를 크게 돌린 뒤, 머리 뒤에 깍지를 끼고 옆으로 기울입니다. 팔을 높이 들지 않아 사무실에서도 부담이 적습니다.
 - **손목·다리**: 팔다리를 뻗어 손목과 발끝을 당겼다가 폅니다.
 - **눈·심호흡**: 먼 산을 바라보며 깊이 숨을 쉽니다.
 
 ## 내게 맞는 알림을 고르세요
 
-<img src="images/start.png" width="380" alt="시작 화면에서 소리와 작은 창을 고르는 모습">
+<img src="images/start.png" width="380" alt="시작 화면에서 함께 움직일 사람과 소리, 작은 창을 고르는 모습">
 
-- **조용한 사무실이라면**: 크롬 탭의 찻잔이 차오르고, 쉴 시간이 되면 초록빛으로 숨 쉬듯 움직입니다. (기본값)
+일하는 동안에는 화면 속 사람도 조금씩 구부정해집니다. 내 자세를 떠올리게 하는 거울입니다.
+
+- **함께 움직일 사람**: 시작 버튼 아래에서 여성과 남성 가운데 고릅니다.
+- **조용한 사무실이라면**: 쉴 시간이 되면 크롬 탭의 아이콘이 주황빛으로 바뀌고 천천히 기지개를 켭니다. (기본값)
 - **소리가 필요하다면**: 시작 버튼 아래에서 「작게」나 「크게」를 누릅니다.
 - **창을 여러 개 띄워 둔다면**: 「다른 창 위에 띄우기」를 누르면 작은 창이 맨 위에 떠 있습니다.
 
@@ -118,14 +121,15 @@ AI can now draft in seconds. The faster things are made, **the more it matters t
 Every 25 minutes, follow the pictures for one minute without leaving your chair.
 
 - **Back**: straighten up and open your chest
-- **Neck**: turn slowly from side to side
-- **Shoulders**: roll them in wide circles
+- **Neck**: turn slowly from side to side, then tilt your ear toward each shoulder
+- **Shoulders**: roll them, then clasp your hands behind your head and lean to each side
 - **Wrists and legs**: stretch out, then flex your wrists and toes
 - **Eyes and breath**: look at the distant mountain and breathe deeply
 
 ## Choose the reminder that suits you
 
-- **For a quiet office**: a teacup in the browser tab fills up, then glows green and moves as if breathing (default)
+- **Choose who moves with you**: pick 여성 (woman) or 남성 (man) below the Start button
+- **For a quiet office**: when it is time to rest, the icon in the browser tab turns orange and slowly stretches (default)
 - **If you need sound**: choose 작게 (soft) or 크게 (loud) below the Start button
 - **If you keep many windows open**: press 다른 창 위에 띄우기 to keep a small window on top
 

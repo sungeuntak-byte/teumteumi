@@ -25,10 +25,10 @@ button:disabled{opacity:.45;cursor:default}
 #time{font-size:58px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1;margin-top:18px}
 .controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:14px 14px 8px}
 #status{text-align:center;padding:0 16px 18px}
-/* 찻잔·휴식 카드: 본 화면과 작은 창이 함께 씀. 크기는 모두 --u 배수라 창에 맞춰 줄고 늘어남 */
+/* 사람·휴식 카드: 본 화면과 작은 창이 함께 씀. 크기는 모두 --u 배수라 창에 맞춰 줄고 늘어남 */
 .card{--u:1px;--bg:#fbf8f2;--fg:#33474a;--line:#7a8f90;--soft:#5b7271;height:calc(216*var(--u));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(6*var(--u)) calc(10*var(--u));background:var(--bg);color:var(--fg);text-align:center;transition:background 3s,color 1s;overflow:hidden}
 .main{display:flex;align-items:center;justify-content:center;gap:calc(6*var(--u))}
-.cup{width:calc(104*var(--u));height:calc(104*var(--u));flex:none;fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.cup{width:calc(150*var(--u));height:calc(178*var(--u));flex:none;fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
 .cup .tea{fill:#d99a4e;stroke:none;transition:transform 1.5s linear}
 .steam path{opacity:0;stroke:#b98a52}
 .l1{font-family:'Gowun Batang',Pretendard,serif;font-weight:700;font-size:calc(15.5*var(--u));line-height:1.5;letter-spacing:-.03em}
@@ -99,7 +99,7 @@ body.pip{overflow:hidden;background:#fbf8f2}
 .pip .left{font-size:calc(12.5*var(--u));color:var(--soft)}
 .pip .ctl{margin-top:calc(8*var(--u))}
 .pip .card:is(:hover,:focus-within,[data-v=paused],[data-v=ready]):is([data-v=focus],[data-v=soon],[data-v=paused],[data-v=ready]) :is(.ctl,.left){display:flex}
-.pip .card:is(:hover,:focus-within,[data-v=paused],[data-v=ready]):is([data-v=focus],[data-v=soon],[data-v=paused],[data-v=ready]) .cup{width:calc(82*var(--u));height:calc(82*var(--u))}
+.pip .card:is(:hover,:focus-within,[data-v=paused],[data-v=ready]):is([data-v=focus],[data-v=soon],[data-v=paused],[data-v=ready]) .cup{width:calc(96*var(--u));height:calc(104*var(--u))}
 @media(max-width:235px),(max-height:140px){
  .pip .card{--u:.82px;padding:4px}
  .pip .card[data-v=due] :is(.cup,.l1,.l2),.pip .text,.pip .body,.pip .left{display:none!important}
@@ -145,10 +145,11 @@ body.pip{overflow:hidden;background:#fbf8f2}
 .puff{animation:puff 3.6s ease-in-out infinite}@keyframes puff{0%,100%{opacity:.15;transform:translateY(3px)}50%{opacity:.95;transform:translateY(-3px)}}
 .pass{opacity:0;transition:opacity 1s;animation:pass 34s linear infinite}.pot{transition:opacity .8s}#full.walk .pass{opacity:1}#full.walk .pot{opacity:0}#full.walk .ftext{padding-top:6vh}
 @keyframes pass{to{transform:translateX(-1600px)}}
-.arw,#insR,#chair,#chair2,#shW,#gaze,#ring,#cup,#seat,#lens,#lens g[id^=v]{transition:opacity .5s}.dash{animation:gz2 1.2s linear infinite}@keyframes gz2{to{stroke-dashoffset:-20}}
+#gaze{transition:opacity .5s}
 
 #full .now{--c:#5c7886!important}
 @media(max-width:820px){.fgrid{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:2vh 5vw 3vh;gap:1vh}#fig{height:100%;min-height:0;overflow:hidden}.ftext,#full[data-v=due] .ftext{padding:0;text-align:center}.fsub{justify-content:center;margin-top:2.4vh}#fyes{margin-top:2vh}#frest .cells{margin:1.6vh auto 0}}
+
 .how{border-top:1px solid #e8efed;padding:14px 18px 8px;background:#fbfdfc}.howT{margin:0 0 2px;font-weight:700;font-size:15px}
 .howR{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;flex-wrap:wrap}.howR+.howR{border-top:1px solid #e8efed}.howR b{display:block;font-weight:600;font-size:15px}.howR small{color:#5b7271;font-size:13px}
 .seg{display:inline-flex;border:1px solid #c3d5d1;border-radius:9px;overflow:hidden;background:#fff}.seg button{border:0;border-radius:0;padding:9px 16px}.seg button+button{border-left:1px solid #dbe7e4}.seg button[aria-pressed=true]{background:#0e8459;color:#fff;font-weight:600}.seg button:focus-visible{outline-offset:-3px}
@@ -182,7 +183,8 @@ footer{text-align:center;color:#6b8280;font-size:12px;padding:22px 0 8px}
  <div id="stage"></div>
  <div class="controls"><button class="primary" id="go">시작</button><button id="now">지금 바로 쉬기</button><button id="again">처음부터</button></div>
  <p class="muted" id="status" role="status"></p>
- <div class="how"><p class="howT">쉴 시간을 놓치지 않으려면</p>
+ <div class="how"><p class="howT">시작하기 전에 골라 보세요</p>
+  <div class="howR"><span><b>함께 움직일 사람</b><small>쉬는 화면의 그림이 바뀌어요</small></span><span class="seg" id="who" role="group" aria-label="함께 움직일 사람"><button data-g="w">여성</button><button data-g="m">남성</button></span></div>
   <div class="howR"><span><b>소리로 듣기</b><small>누르면 바로 들어 볼 수 있어요</small></span><span class="seg" id="sound" role="group" aria-label="소리"><button data-s="0">꺼짐</button><button data-s="30">작게</button><button data-s="100">크게</button></span></div>
   <div class="howR"><span><b>작은 창으로 보기</b><small id="openS">창을 여러 개 띄워도 맨 위에 보여요</small></span><button id="open">다른 창 위에 띄우기</button></div></div>
 </section>
@@ -206,7 +208,7 @@ footer{text-align:center;color:#6b8280;font-size:12px;padding:22px 0 8px}
  <div class="row" style="margin-top:20px"><span class="muted">모든 항목을 기본값으로 되돌립니다.</span><button id="defaults">처음 값으로</button></div>
 </div></details>
 <details class="panel guide"><summary>사용 안내</summary><div class="in">
- <p>「시작」을 누르고 다른 탭에서 일하시면 됩니다. 쉴 시간이 되면 이 탭의 아이콘이 초록빛으로 숨 쉬듯 커졌다 작아집니다.</p>
+ <p>「시작」을 누르고 다른 탭에서 일하시면 됩니다. 쉴 시간이 되면 이 탭의 아이콘이 주황빛으로 바뀌고 기지개를 켭니다.</p>
  <p>탭을 열고 「좋아!」를 누르면 움직이는 그림이 크게 나옵니다. 보면서 따라 하시면 됩니다.</p>
  <p>창을 여러 개 띄워 두신다면 시작 버튼 아래에서 「소리」를 켜거나 「다른 창 위에 띄우기」를 눌러 주세요. 작은 창은 끌어서 옮기고, 모서리를 끌어 크기를 바꿀 수 있습니다. 크롬을 새로 열면 다시 눌러 주셔야 합니다.</p>
  <p>「이번엔 건너뛰기」를 누르면 쉬지 않고 처음부터 다시 잽니다.</p>
@@ -233,39 +235,13 @@ footer{text-align:center;color:#6b8280;font-size:12px;padding:22px 0 8px}
 <g class="birds" fill="none" stroke="#7d8f86" stroke-width="4" stroke-linecap="round"><path d="M0 0q12-14 24 0q12-14 24 0"/><path d="M62 26q9-11 18 0q9-11 18 0"/></g>
 <rect class="dim" width="1600" height="900" fill="#aaa7a3"/></svg>
 <div class="fgrid">
-<svg id="fig" viewBox="110 86 310 306" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<defs><clipPath id="lensC"><circle cx="265" cy="236" r="138"/></clipPath><clipPath id="faceC"><path d="M71 56Q71 26 100 26Q129 26 129 56Q129 94 100 95Q71 94 71 56Z"/></clipPath></defs>
-<g id="seat"><ellipse id="shW" cx="256" cy="437" rx="92" ry="7" fill="#d3b98f"/><g id="chair"><ellipse cx="270" cy="384" rx="132" ry="8" fill="#d3b98f"/>
-<circle id="ring" cx="262" cy="250" r="118" stroke="#fffdf6" stroke-width="5"/>
-</g><g id="legB"></g><g id="chair2">
-<path d="M192 196Q182 250 202 306" stroke="#8a6f57" stroke-width="13"/><path d="M202 322H300" stroke="#8a6f57" stroke-width="13"/><path d="M250 326V356M212 372Q250 350 288 372" stroke="#8a6f57" stroke-width="7"/><circle cx="212" cy="377" r="5" fill="#6d5643"/><circle cx="288" cy="377" r="5" fill="#6d5643"/></g>
-<g id="armB"></g><g id="legA"></g>
-<g id="trunk"><g id="head"><g transform="translate(1 21)"><path d="M236 148L265 152Q264 178 271 196H231Q238 180 236 148Z" fill="#f5cfae"/>
-<g id="skull"><path d="M232 150Q226 113 256 112Q281 112 282 135L289 150Q289 154 283 154L281 163Q279 173 266 173Q252 173 246 165Q234 164 232 150Z" fill="#f5cfae"/>
-<path d="M230 158Q214 108 256 104Q294 104 285 134Q266 138 258 129Q257 141 250 145Q253 160 245 169Q234 168 230 158Z" fill="#43372f"/><ellipse cx="250" cy="150" rx="5" ry="6.5" fill="#f5cfae"/><path d="M249 146.5Q252.500 150 249.500 153.5" stroke="#dfa984" stroke-width="1.3"/>
-<ellipse id="eyeO" cx="272" cy="143" rx="2.7" ry="3.6" fill="#43372f"/><path id="eyeC" d="M267 143Q272 147 277 143" stroke="#43372f" stroke-width="2.3"/><path d="M267.500 133Q272 130.500 277 132.500" stroke="#43372f" stroke-width="2"/><circle cx="266" cy="156" r="5.5" fill="#f0a98d" opacity=".6"/><path d="M273 163Q277 165 280 162" stroke="#c98566" stroke-width="1.8"/></g></g></g>
-<path id="torso" fill="#4f9c8b"/></g>
-<g id="armA"></g><g id="cup"><ellipse cx="14" cy="3" rx="6" ry="9" fill="#f5cfae"/><path d="M-10 -13H13L10.500 11Q10 15 6 15H-3Q-7 15 -7.500 11Z" fill="#fffdf6" stroke="#c9b596" stroke-width="1.6"/><path d="M-8.500 -9.500H11.500" stroke="#d99a4e" stroke-width="2.4"/><path d="M16 -4L11 -5.500M17 1L11.500 .5M16.500 6L11 6" stroke="#f5cfae" stroke-width="4.400"/><ellipse cx="-11" cy="4" rx="6" ry="9.500" fill="#f5cfae"/><path d="M-9 -2.5H5.5" stroke="#f5cfae" stroke-width="4.9"/><path d="M-6 -0.15H5.5" stroke="#dfa984" stroke-width=".8"/><path d="M-9 2H6.5" stroke="#f5cfae" stroke-width="4.9"/><path d="M-6 4.35H6.5" stroke="#dfa984" stroke-width=".8"/><path d="M-9 6.4H6" stroke="#f5cfae" stroke-width="4.9"/><path d="M-6 8.75H6" stroke="#dfa984" stroke-width=".8"/><path d="M-9 10.4H4.2" stroke="#f5cfae" stroke-width="4.9"/><path d="M-6 12.75H4.2" stroke="#dfa984" stroke-width=".8"/><path d="M-12 -2Q-10 -9 -4.500 -8.500" stroke="#f5cfae" stroke-width="5"/><path class="puff" d="M-3 -19q-4-6 0-11M6 -19q-4-6 0-11" stroke="#fffdf6" stroke-width="2.8"/></g>
-<g id="aBk" class="arw"><path d="M207 298C203 270 202 236 219 207" stroke="#fffdf6" stroke-width="10"/><path class="dash" d="M207 298C203 270 202 236 219 207" stroke="#ea8f45" stroke-width="4.5" stroke-dasharray="1 9"/></g><g id="aUpB" class="arw"><path class="u" stroke="#fffdf6" stroke-width="11"/><path class="u" stroke="#ea8f45" stroke-width="5"/></g><g id="aSh" class="arw"><path d="M227 255A35 35 0 1 1 288 223M288 223l4-12M288 223l-12-5" stroke="#fffdf6" stroke-width="9"/><path d="M227 255A35 35 0 1 1 288 223M288 223l4-12M288 223l-12-5" stroke="#ea8f45" stroke-width="4"/></g>
-<g id="aLg" class="arw"><path d="M428 332Q437 308 425 288M425 288l-3 12M425 288l11 6" stroke="#ea8f45" stroke-width="4"/></g>
-<g id="gaze" fill="#e8873a"><circle/><circle/><circle/><circle/><circle/><circle/><circle/><circle/><circle/><circle/><circle/><circle/><circle/><circle/><circle/></g></g>
-<g id="lens" style="opacity:0"><circle id="insR" cx="265" cy="236" r="153" fill="#ea8f45"/><circle cx="265" cy="236" r="146" fill="#fffaf0"/><circle cx="265" cy="236" r="138" fill="#e3efe4"/><g clip-path="url(#lensC)">
-<g id="vHand" style="opacity:0" transform="translate(112 118) scale(1.5)"><path d="M-14 78H44" stroke="#4f9c8b" stroke-width="40" stroke-linecap="butt"/><path d="M42 57V99" stroke="#3f8474" stroke-width="6"/><path d="M45 64Q80 64 104 67.5V88.5Q80 92 45 92.5Z" fill="#f5cfae"/>
-<g id="hPalm"><g id="hFing"><path d="M134 67Q152 67 165 72Q174 76 167 82Q152 86 136 87Z" fill="#f5cfae"/><path d="M142 77.5L164 77" stroke="#dfa984" stroke-width="1.8"/></g><path d="M104 67.5L134 66.5Q142 76 138 87.5L116 91L104 88.5Z" fill="#f5cfae"/><path d="M116 87L138 95" stroke="#dfa984" stroke-width="11.5"/><path d="M114 86L138 95" stroke="#f5cfae" stroke-width="9"/></g><circle cx="104" cy="78" r="10.5" fill="#f5cfae"/><path id="hGlow" d="M97 86Q104 91 111 86" stroke="#dfa984" stroke-width="1.8"/>
-<g class="arw" id="aUp"><path d="M176 50A78 78 0 0 0 136 7M136 7l5 11M136 7l12-2" stroke="#ea8f45" stroke-width="4"/></g><g class="arw" id="aDn"><path d="M176 106A78 78 0 0 1 136 149M136 149l5-11M136 149l12 2" stroke="#ea8f45" stroke-width="4"/></g></g>
-<g id="vNeck" style="opacity:0" transform="translate(105 104) scale(1.6)"><path id="nSkin" fill="#f5cfae"/><path id="nBody" fill="#4f9c8b"/><path id="nArmL" stroke="#3f8474" stroke-width="20"/><path id="nArmR" stroke="#3f8474" stroke-width="20"/>
-<g id="nHead"><ellipse cx="100" cy="48" rx="31" ry="28" fill="#43372f"/><g id="earLu"><ellipse cx="0" cy="64" rx="5.500" ry="8" fill="#f5cfae"/><path d="M-1.500 60Q2.500 64 -1 68" stroke="#dba47c" stroke-width="1.4"/></g><g id="earRu"><ellipse cx="0" cy="64" rx="5.500" ry="8" fill="#f5cfae"/><path d="M-1.500 60Q2.500 64 -1 68" stroke="#dba47c" stroke-width="1.4"/></g><g id="faceG"><path d="M71 56Q71 26 100 26Q129 26 129 56Q129 94 100 95Q71 94 71 56Z" fill="#f5cfae"/>
-<g clip-path="url(#faceC)"><g class="ft" data-x="-19"><circle cx="0" cy="71" r="5.5" fill="#f0a98d" opacity=".6"/></g><g class="ft" data-x="19"><circle cx="0" cy="71" r="5.5" fill="#f0a98d" opacity=".6"/></g><g class="ft" data-x="-11"><path d="M-4.500 52Q0 49.500 4.500 51.500" stroke="#43372f" stroke-width="2"/><ellipse class="nEye" cx="0" cy="60" rx="2.7" ry="3.6" fill="#43372f"/></g><g class="ft" data-x="11"><path d="M-4.500 51.500Q0 49.500 4.500 52" stroke="#43372f" stroke-width="2"/><ellipse class="nEye" cx="0" cy="60" rx="2.7" ry="3.6" fill="#43372f"/></g><g class="ft" data-x="0"><path d="M-3.500 79.500Q0 82 3.500 79.500" stroke="#c98566" stroke-width="1.8"/></g><path id="nNose" d="M0 63L-2 71H2" stroke="#e3ab85" stroke-width="1.8"/></g></g>
-<path id="nHair" d="M68 60Q60 16 100 16Q140 16 132 60Q129 47 120 40Q101 48 81 41Q71 47 68 60Z" fill="#43372f"/><g id="earLo"><ellipse cx="0" cy="64" rx="5.500" ry="8" fill="#f5cfae"/><path d="M-1.500 60Q2.500 64 -1 68" stroke="#dba47c" stroke-width="1.4"/></g><g id="earRo"><ellipse cx="0" cy="64" rx="5.500" ry="8" fill="#f5cfae"/><path d="M-1.500 60Q2.500 64 -1 68" stroke="#dba47c" stroke-width="1.4"/></g></g>
-<g id="aOut" class="arw"><path d="M90 146H62M62 146l8-7M62 146l8 7M110 146H138M138 146l-8-7M138 146l-8 7" stroke="#fffdf6" stroke-width="7.500"/><path d="M90 146H62M62 146l8-7M62 146l8 7M110 146H138M138 146l-8-7M138 146l-8 7" stroke="#ea8f45" stroke-width="3.400"/></g><g class="arw" id="aL"><path d="M56 104Q34 94 30 70M30 70l-6 10M30 70l10 7" stroke="#ea8f45" stroke-width="4"/></g><g class="arw" id="aR"><path d="M144 104Q166 94 170 70M170 70l6 10M170 70l-10 7" stroke="#ea8f45" stroke-width="4"/></g></g>
-</g></g>
-</svg>
+<svg id="fig" viewBox="12 26 312 330" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g id="fgN"></g><g id="fgO"></g><g id="gaze" fill="#e8873a"></g></svg>
 <div class="ftext"><div id="fl1"></div><div id="fl2" aria-live="polite"></div>
 <div id="fdue"><button id="fyes" type="button"><span>좋아!</span></button><div class="fsub"><button id="flater" type="button"></button><button id="fskip" type="button">이번엔 건너뛰기</button></div></div>
 <div id="frest"><div class="cells" role="group" aria-label="동작 고르기"></div><button id="fwork" type="button">지금 일하기</button></div></div>
 </div></div>
 <template id="cardT"><div class="card">
- <div class="main"><svg class="cup" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath class="clip"><path d="M22 34H72L67 80Q66 86 60 86H34Q28 86 27 80Z"/></clipPath></defs><g class="clipped"><rect class="tea" x="18" y="38" width="60" height="50"/></g><path d="M22 34H72L67 80Q66 86 60 86H34Q28 86 27 80Z"/><path d="M71 44Q88 42 86 56Q84 68 69 68M16 93H78"/><g class="steam"><path d="M34 26Q28 19 34 13T34 1"/><path d="M47 26Q41 18 47 11T47 -3"/><path d="M60 26Q54 19 60 13T60 1"/></g></svg>
+ <div class="main"><svg class="cup" viewBox="38 58 200 296" aria-hidden="true"><g class="who" stroke="none"></g></svg>
  <div class="mini" aria-hidden="true"></div>
  <div class="words" aria-live="polite"><div class="short">잠깐 쉴까요?</div><div class="l1"></div><div class="l2"></div></div></div>
  <div class="cells" role="group" aria-label="동작 고르기"></div>
@@ -279,17 +255,17 @@ footer{text-align:center;color:#6b8280;font-size:12px;padding:22px 0 8px}
 var KEY='teumteumi-v1',RUN='teumteumi-run',OLD=['one-minute-break-v09','one-minute-break-v06','one-minute-break-v05'];
 var LINE1='어느새 몸도 생각도 너무 굳지 않았나요?';
 var ITEMS=[
- {id:'posture',kind:'sit',part:'허리',good:'허리가 시원하게 펴져요',text:'허리와 가슴을 곧게 펴요'},
- {id:'neck',kind:'sit',part:'목',good:'목이 편해져요',text:'고개를 좌우로 천천히 돌려요'},
- {id:'shoulder',kind:'sit',part:'어깨',good:'어깨가 가벼워져요',text:'크게 원을 그리며 돌려요'},
+ {id:'posture',kind:'sit',part:'허리',good:'허리가 시원하게 펴져요',text:'등과 가슴을 곧게 펴요'},
+ {id:'neck',kind:'sit',part:'목',good:'목이 편해져요',text:'고개를 천천히 돌리고 기울여요'},
+ {id:'shoulder',kind:'sit',part:'어깨',good:'어깨가 가벼워져요',text:'어깨를 돌리고, 깍지 낀 채 옆으로 기울여요'},
  {id:'limb',kind:'sit',part:'손목·다리',good:'손목과 다리가 시원해져요',text:'손목과 발끝을 함께 당겼다가 펴요'},
- {id:'gaze',kind:'sit',part:'눈·심호흡',good:'눈과 숨이 함께 쉬어요',text:'화면에서 눈을 떼고 먼 곳을 보며 숨을 쉬어요'},
+ {id:'gaze',kind:'sit',part:'눈·심호흡',good:'눈도 마음도 편안해져요',text:'화면에서 눈을 떼고 먼 곳을 보며 숨을 쉬어요'},
  {id:'walk',kind:'stand',part:'다리',good:'다리가 가벼워져요',text:'주변을 천천히 걸어요'}];
-function fresh(){return{minutes:25,rest:1,each:8,snooze:5,lead:3,every:0,v:2,sound:0,t1:'',t2:'',off:[],mine:[]}}
+function fresh(){return{minutes:25,rest:1,each:8,snooze:5,lead:3,every:0,v:2,sound:0,who:'',t1:'',t2:'',off:[],mine:[]}}
 var C=fresh(),R={phase:'ready',end:0,left:0,total:0,snoozed:false,round:0,kind:'sit'},pip=null,peek=0,demo=null,cards=[],audio=null;
 function $(id){return document.getElementById(id)}
 function int(v,a,b){return Number.isInteger(v)&&v>=a&&v<=b}
-function take(s){if(!s||typeof s!=='object')return;
+function take(s){if(!s||typeof s!=='object')return;if(s.who==='w'||s.who==='m')C.who=s.who;
  [['minutes',1,240],['rest',1,60],['each',3,60],['snooze',1,120],['lead',0,5],['every',0,3],['sound',0,100]].forEach(function(k){if(int(s[k[0]],k[1],k[2]))C[k[0]]=s[k[0]]});
  ['t1','t2'].forEach(function(k){if(typeof s[k]==='string')C[k]=s[k].slice(0,40)});
  if(Array.isArray(s.off))C.off=s.off.filter(function(x){return typeof x==='string'});
@@ -320,7 +296,7 @@ function restNow(){ready();peek=0;if(R.phase!=='rest'&&R.phase!=='done')rest()}
 
 /* 카드 */
 var uid=0;
-function makeCard(doc,host){var c=doc.importNode($('cardT').content,true).firstElementChild,id='clip'+(++uid);c.querySelector('.clip').id=id;c.querySelector('.clipped').setAttribute('clip-path','url(#'+id+')');
+function makeCard(doc,host){var c=doc.importNode($('cardT').content,true).firstElementChild,id=++uid;
  c.querySelector('.yes').addEventListener('click',function(){if(peek){peek=0;draw()}else if(R.phase==='due')rest()});
  c.querySelector('.later').addEventListener('click',function(){if(peek){peek=0;draw()}else if(R.phase==='due')focus(C.snooze*60000,true)});
  c.querySelector('.skip').addEventListener('click',function(){if(peek){peek=0;draw()}else if(R.phase==='due')begin()});
@@ -330,8 +306,8 @@ function makeCard(doc,host){var c=doc.importNode($('cardT').content,true).firstE
  host.appendChild(c);cards.push(c);return c}
 function put(e,s){if(e.textContent!==s)e.textContent=s}
 /* 동작 하나에 each초. 한 바퀴가 휴식 시간 안에 들어가는 만큼 되풀이하고, 남은 시간은 편히 쉼. 다 안 들어가면 똑같이 나눔 */
-/* 동작별 길이 배수. 목과 손목·다리 12초, 눈·심호흡 20초(기본 8초일 때) */
-function heft(x){return{neck:1.5,limb:1.5,gaze:2.5}[x.id]||1}
+/* 동작별 길이 배수. 목과 어깨, 손목·다리 12초, 눈·심호흡 16초(기본 8초일 때) */
+function heft(x){return{neck:1.5,shoulder:1.5,limb:1.5,gaze:2}[x.id]||1}
 function step(){if(demo){var dp=Math.max(8000,C.each*1000)*heft(demo.it),dt=Date.now()-demo.t;return{items:[demo.it],i:0,f:dt/dp%1,base:0,per:dp,at:[0]}}
  var items=list(R.kind),n=items.length,el=Math.min(R.total-1,Math.max(0,R.total-(R.end-Date.now()))),o={items:items,i:-1,f:0,base:0,per:0,at:[]};if(!n)return o;
  var sum=0;items.forEach(function(x){o.at.push(sum);sum+=heft(x)});var u=Math.min(C.each*1000,R.total/sum),lap=u*sum,laps=Math.max(1,Math.floor(R.total/lap+1e-6)),k=Math.min(laps-1,Math.floor(el/lap)),q=el-k*lap;o.base=k*lap;o.at=o.at.map(function(x){return x*u});
@@ -345,101 +321,149 @@ function drawCard(c,v){var q=function(s){return c.querySelector(s)};if(c.dataset
  q('.cup').toggleAttribute('hidden',isRest||v==='done');
  q('.words').hidden=!(v==='due'||isRest||v==='done');q('.dueA').hidden=q('.skip').hidden=v!=='due';q('.work').hidden=!isRest;q('.ctl').hidden=q('.left').hidden=v==='due'||isRest||v==='done';q('.nowB').hidden=v==='ready';q('.cells').hidden=!isRest;
  var left=R.phase==='paused'?R.left:R.end-Date.now(),f=v==='ready'?0:v==='due'||R.snoozed?1:Math.min(1,Math.max(0,1-left/R.total));
- q('.tea').style.transform='translateY('+(48*(1-f)).toFixed(1)+'px)';
+ var ps=who()+(v==='soon'||v==='due'?1:0)+Math.round(f*60);if(q('.cup').dataset.k!==ps){q('.cup').dataset.k=ps;q('.who').innerHTML=sitter(Math.round(f*60)/60,v==='soon'||v==='due')}
  put(q('.hold'),holdText());put(q('.left'),v==='paused'?'멈춰 두었어요':v==='ready'?'':Math.max(1,Math.ceil(left/60000))+'분 남음');
  if(v==='due'){put(q('.l1'),C.t1||LINE1);put(q('.l2'),C.t2||(kind==='stand'?'딱 '+C.rest+'분, 일어나서 함께 움직여요':'딱 '+C.rest+'분, 앉은 채로 따라 하면 돼요'));
   put(q('.later'),C.snooze+'분 더 일하기')}
- else if(isRest){var s=step(),it=s.items[s.i];put(q('.l1'),it?(it.good||it.text):s.items.length?'남은 시간은 편히 쉬어요':'잠시 쉬어 주세요');if(!it||['posture','limb','neck','gaze'].indexOf(it.id)<0)put(q('.l2'),it&&it.good?it.text:!it&&s.items.length?'차 한 모금 하고 천천히 돌아가요':'');else put(q('.l2'),$('fl2').textContent);drawCells(q('.cells'),s);}
+ else if(isRest){var s=step(),it=s.items[s.i];put(q('.l1'),it?(it.good||it.text):s.items.length?'남은 시간은 편히 쉬어요':'잠시 쉬어 주세요');if(!it||KNOW.indexOf(it.id)<0)put(q('.l2'),it&&it.good?it.text:!it&&s.items.length?'차 한 모금 하고 천천히 돌아가요':'');else put(q('.l2'),$('fl2').textContent);drawCells(q('.cells'),s);}
  else if(v==='done'){var names=list(R.kind).map(function(x){return x.part}).filter(Boolean);put(q('.l1'),names.length?C.rest+'분 만에 '+names.join(', ').replace(/·/g,'\u2060·\u2060')+'까지 챙겼어요':C.rest+'분, 잘 쉬었어요');put(q('.l2'),'다음 차례를 시작할게요')}}
 function draw(){var v=view(),ph=R.phase;cards=cards.filter(function(c){return c.isConnected&&c.ownerDocument.defaultView});cards.forEach(function(c){drawCard(c,v)});
  var ms=ph==='ready'?C.minutes*60000:ph==='paused'?R.left:ph==='due'||ph==='done'?0:R.end-Date.now(),s=Math.max(0,Math.ceil(ms/1000));
  put($('time'),String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'));
  put($('go'),holdText());$('go').disabled=ph==='due'||ph==='rest'||ph==='done';
- $('now').disabled=ph==='rest'||ph==='done';$('again').disabled=ph==='ready';$('open').disabled=!('documentPictureInPicture' in window)||!!pip;put($('open'),pip?'띄워 두었어요':'다른 창 위에 띄우기');put($('openS'),!('documentPictureInPicture' in window)?'컴퓨터의 크롬에서 쓸 수 있어요':pip?'끌어서 편한 자리에 두세요':'창을 여러 개 띄워도 맨 위에 보여요');document.querySelectorAll('#sound button').forEach(function(b){b.setAttribute('aria-pressed',Number(b.dataset.s)===(C.sound>60?100:C.sound?30:0))});
- put($('status'),{ready:'시작을 누르고 이 탭을 열어 둔 채 일하시면 됩니다.',focus:'다른 탭에서 일하셔도 됩니다. 쉴 시간이 되면 이 탭의 찻잔이 숨 쉬듯 움직여요.',paused:'멈춰 두었습니다.',due:'쉴 시간입니다. 준비되면 눌러 주세요.',rest:'지금은 쉬는 시간입니다.',done:''}[ph]);
+ $('now').disabled=ph==='rest'||ph==='done';$('again').disabled=ph==='ready';$('open').disabled=!('documentPictureInPicture' in window)||!!pip;put($('open'),pip?'띄워 두었어요':'다른 창 위에 띄우기');put($('openS'),!('documentPictureInPicture' in window)?'컴퓨터의 크롬에서 쓸 수 있어요':pip?'끌어서 편한 자리에 두세요':'창을 여러 개 띄워도 맨 위에 보여요');document.querySelectorAll('#who button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.g===who())});document.querySelectorAll('#sound button').forEach(function(b){b.setAttribute('aria-pressed',Number(b.dataset.s)===(C.sound>60?100:C.sound?30:0))});
+ put($('status'),{ready:'시작을 누르고 이 탭을 열어 둔 채 일하시면 됩니다.',focus:'다른 탭에서 일하셔도 됩니다. 쉴 시간이 되면 이 탭의 아이콘이 기지개를 켜요.',paused:'멈춰 두었습니다.',due:'쉴 시간입니다. 준비되면 눌러 주세요.',rest:'지금은 쉬는 시간입니다.',done:''}[ph]);
  drawFull(v);drawTab()}
 
+/* 그림 속 사람: 등뼈 곡선 하나에서 어깨, 목, 머리가 이어지고, 손이 갈 곳을 정하면 팔이 따라감 */
+var RIG=(function(){
+/* 틈틈이 쉼표 새 인물: 등뼈 곡선 하나에서 어깨, 목, 머리가 이어지는 구조 */
+const TL=[122,262],TR=[178,262],PI=Math.PI,F=(...a)=>a.map(v=>v.toFixed(1)).join(' '),mix=(a,b,k)=>a+(b-a)*k,lp=(p,q,k)=>[mix(p[0],q[0],k),mix(p[1],q[1],k)];
+const ease=k=>{k=Math.max(0,Math.min(1,k));return k*k*k*(k*(6*k-15)+10)};
+const ST={
+ w:{S:'#fbd7ba',S2:'#f3bd9c',H:'#5b3f35',H2:'#80604f',T:'#f29a8a',T2:'#d97866',P:'#50608c',P2:'#414f77',C:'#fff6ea'},
+ m:{S:'#fbd7ba',S2:'#f3bd9c',H:'#42352f',H2:'#67554b',T:'#66b0a0',T2:'#478c7e',P:'#50608c',P2:'#414f77',C:'#fff6ea'}};
+function curve(P){let d='M'+F(...P[0]),n=P.length;for(let i=0;i<n;i++){let a=P[(i+n-1)%n],b=P[i],c=P[(i+1)%n],e=P[(i+2)%n];d+='C'+F(b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,...c)}return d+'Z'}
+function hull(a,b,ra,rb,c){let d=Math.hypot(b[0]-a[0],b[1]-a[1])||.01,t=Math.atan2(b[1]-a[1],b[0]-a[0]),k=Math.acos(Math.max(-1,Math.min(1,(ra-rb)/d))),q=(p,r,g)=>F(p[0]+r*Math.cos(g),p[1]+r*Math.sin(g));return `<path fill="${c}" d="M${q(a,ra,t+k)}A${ra} ${ra} 0 1 1 ${q(a,ra,t-k)}L${q(b,rb,t-k)}A${rb} ${rb} 0 0 1 ${q(b,rb,t+k)}Z"/>`}
+/* 등뼈: 골반에서 가슴까지 고르게 휘는 곡선 */
+function spine(o,L,a0,a){return t=>{let N=12,x=o[0],y=o[1];for(let i=0;i<N;i++){let g=a0+a*(i+.5)/N*t;x+=Math.sin(g)*L*t/N;y-=Math.cos(g)*L*t/N}let g=a0+a*t;return{p:[x,y],g,at:(r,u=0)=>[x+Math.cos(g)*r+Math.sin(g)*u,y+Math.sin(g)*r-Math.cos(g)*u]}}}
+/* 팔: 손이 갈 곳만 정하면 팔꿈치가 저절로 자리 잡음 */
+const U=54,V=50;
+function ik(S,H,side,z=1){let u=U*z,v=V*z,dx=H[0]-S[0],dy=H[1]-S[1],d=Math.max(Math.abs(u-v)+1,Math.min(Math.hypot(dx,dy),(u+v)*.99)),A=Math.acos(Math.max(-1,Math.min(1,(u*u+d*d-v*v)/(2*u*d)))),g=Math.atan2(dy,dx)+side*A,E=[S[0]+Math.cos(g)*u,S[1]+Math.sin(g)*u],w=Math.atan2(dy,dx),T=[S[0]+Math.cos(w)*d,S[1]+Math.sin(w)*d];return[g,Math.atan2(T[1]-E[1],T[0]-E[0]),z]}
+/* 두 자세 사이: 아래팔을 몸 앞에서 접어 귀 바깥까지 세운 뒤, 팔꿈치를 벌리며 손을 머리 뒤로 보냄 */
+function blend(p,q,k,s){let D=(a,b)=>((b-a)%(2*PI)+3*PI)%(2*PI)-PI,m=-PI/2-s*.12;return[p[0]+D(p[0],q[0])*ease(k*1.15),p[1]+D(p[1],m)*ease(k/.6)+D(m,q[1])*ease((k-.45)/.55),mix(p[2],q[2],k)]}
+function arm(c,S,H,side,o={}){let W=o.w||20,j=o.j||ik(S,H,side),E=[S[0]+Math.cos(j[0])*U*j[2],S[1]+Math.sin(j[0])*U*j[2]];H=[E[0]+Math.cos(j[1])*V*j[2],E[1]+Math.sin(j[1])*V*j[2]];
+ let a=lp(S,E,.5),b=lp(E,H,.5),pa=`M${F(...S)}L${F(...a)}Q${F(...E,...b)}L${F(...H)}`,r=Math.atan2(H[1]-E[1],H[0]-E[0])*180/PI,col=o.far?c.T2:c.T;
+ return `<g transform="translate(${F(...H)}) rotate(${(r+(o.wr||0)).toFixed(1)}) scale(${o.big||1} ${(o.th||1)*(o.big||1)})"><path d="M-6 -7H4Q17 -8 18 -1Q17 7 5 7H-6Z" fill="${o.far?c.S2:c.S}"/><path d="M4 -6Q8 -12 12 -9" stroke="${o.far?c.S2:c.S}" stroke-width="5.5" stroke-linecap="round" fill="none"/></g>
+ <g fill="none" stroke-linejoin="round"><path d="${pa}" stroke="${c.T2}" stroke-width="${W+2.6}"/><path d="${pa}" stroke="${col}" stroke-width="${W}"/></g><circle cx="${S[0].toFixed(1)}" cy="${S[1].toFixed(1)}" r="${o.r||W/2+2}" fill="${col}"/>`}
+/* 머리: 모든 방향에서 같은 얼굴 하나 */
+function head(c,man,x,y,ang,yaw,eye,mood,wob=0){let f=yaw*11,K='#3b2c27',ay=Math.abs(yaw),pos=yaw>=0,L=(d,w)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ let g='<g>';
+ let ex=[-13.5+f*(pos?1:.75),13.5+f*(pos?.75:1)],e=eye>.22?ex.map((q,i)=>`<g transform="translate(${F(q,7)}) scale(1 ${Math.min(1,eye).toFixed(2)})"><ellipse rx="4" ry="5.4" fill="${K}"/><circle cx="1.3" cy="-2" r="1.600" fill="#fff"/></g>`).join(''):ex.map(q=>L(`M${F(q-4.8,8)}q4.800 ${(mood>.2?-5:3.5)} 9.600 0`,2.4)).join('');
+ let br=ex.map((q,i)=>L(`M${F(q-4,-4.5-(mood<0&&i==0?-1:0))}q4 ${mood<0?-1:-2.5} 8 ${mood<0?(i?1.6:-1.6):0}`,1.9)).join('');
+ let m=mood>.8?`<path d="M${F(f-5.5,18)}q5.500 2 11 0q-.500 8.500 -5.500 8.500t-5.500 -8.500Z" fill="#c9584c"/>`:L(`M${F(f-5,20)}q5 ${(mood*5.5).toFixed(1)} 10 0`,2.3);
+ let ear=(X)=>`<ellipse cx="${X.toFixed(1)}" cy="10" rx="6" ry="7" fill="${c.S}"/><path d="M${F(X-1.5,7)}q3 2.500 .5 6" stroke="${c.S2}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+ let bx=-yaw*29,by=-43+ay*15;
+ let back=man?`<path d="M-40 2Q-41 -41 0 -41Q41 -41 40 2Q38 15 32 20H-26Q-38 18 -40 2Z" fill="${c.H}"/><path d="M-6 -39Q-4 -50 7 -51Q3 -46 6 -39Z" fill="${c.H}"/>`
+  :`<g transform="translate(${F(bx,by)}) rotate(${(wob*14).toFixed(1)})"><circle cy="-2" r="15.500" fill="${c.H}"/><path d="M-7 -6Q-2 -13 6 -9M-3 1Q3 -4 8 1" stroke="${c.H2}" stroke-width="2.2" fill="none" stroke-linecap="round"/></g><path d="M-40 2Q-41 -41 0 -41Q41 -41 40 2Q40 24 30 31H-28Q-39 24 -40 2Z" fill="${c.H}"/>`;
+ let l=-34+yaw*(pos?13:3.5),rr=34+yaw*(pos?3.5:13),sk=`<path d="M${F(l,2)}Q${F(l,34,f*.7,35)}Q${F(rr,34,rr,2)}Q${F(rr,-26,f,-26)}Q${F(l,-26,l,2)}Z" fill="${c.S}"/>`;
+ let px=14+f*.7,hr=man?`<path d="M-39 6Q-42 -41 0 -41Q42 -41 ${F(39,4)}Q35 -1 ${F(rr-1,-10)}Q26 -5 ${F(22+f*.5,-12)}Q${F(12+f*.5,-4,2+f*.5,-11)}Q${F(-8+f*.5,-3,-18+f*.6,-9)}Q${F(l+4,-3,l+2,7)}Q-38 10 -39 6Z" fill="${c.H}"/>`
+  :`<path d="M-39 8Q-42 -41 0 -41Q42 -41 39 8Q39 16 ${F(rr+1,15)}Q${F(rr,-8,px,-23)}Q${F(px-16,-6,l+7,-3)}Q${F(l+2,4,l+3,17)}Q-39 18 -39 8Z" fill="${c.H}"/>`;
+ return `<g transform="translate(${F(x,y)}) rotate(${(ang*180/PI).toFixed(1)})">${g}${back}${pos?ear(39-ay*9):ear(-39+ay*9)}${sk}
+ <ellipse cx="${F(-22+f*(pos?1:.65))}" cy="17" rx="${F(6.5-(pos?0:ay*1.5))}" ry="4.300" fill="#f79c8b" opacity=".6"/><ellipse cx="${F(22+f*(pos?.65:1))}" cy="17" rx="${F(6.5-(pos?ay*1.5:0))}" ry="4.300" fill="#f79c8b" opacity=".6"/>${e}${br}<path d="M${F(f*1.15-1.2,13)}q1.600 1.400 3 0" stroke="${c.S2}" stroke-width="2.2" fill="none" stroke-linecap="round"/>${m}${hr}
+ <path d="M-22 -26Q-12 -35 3 -34" stroke="${c.H2}" stroke-width="2.800" fill="none" stroke-linecap="round"/>${pos?ear(-39+ay*18):ear(39-ay*18)}</g></g>`}
+const W1='#d3ab83',W2='#bb9069',flo=x=>`<ellipse cx="${x}" cy="346" rx="96" ry="7" fill="#ecdcc0"/>`;
+function shoe(x,y,c){return `<path d="M${F(x-11,y)}H${F(x+11)}Q${F(x+31,y+6,x+31,y+17)}Q${F(x+31,y+21,x+26,y+21)}H${F(x-11)}Z" fill="${c}"/>`}
+/* 옆모습: 앉기, 다리 뻗기, 걷기 */
+function gait(q){let c=Math.cos(q),s0=Math.sin(q),th=(23*c+2)*PI/180,k=(5+48*Math.pow(Math.max(0,-Math.sin(q+.3)),1.4))*PI/180,K=[Math.sin(th)*50,Math.cos(th)*50],s=th-k,A=[K[0]+Math.sin(s)*48,K[1]+Math.cos(s)*48],r=-12*Math.pow(Math.max(0,c),2)+20*Math.pow(Math.max(0,-c),1.6)+36*Math.pow(Math.max(0,-s0),1.6),R=r*PI/180;return{K,A,r,th,low:A[1]+Math.max(-11*Math.sin(R),29*Math.sin(R))+25*Math.cos(R)}}
+function foot(A,rot,c){return `<g transform="translate(${F(...A)}) rotate(${rot.toFixed(1)})">${shoe(0,4,c)}</g>`}
+function side(c,man,q){let o=[116,250],b=q.br||0,g1,g2;
+ if(q.walk!=null){g1=gait(q.walk);g2=gait(q.walk+PI);o=[140,346-Math.max(g1.low,g2.low)-6]}
+ let sp=spine(o,84,q.lean,q.a),A=(t,r)=>sp(t).at(r),n=sp(1),X=o[0]-116,Y=o[1]-250,
+ leg=(dx,k,sh)=>{let a=(q.kn==null?90:q.kn)*PI/180,K=[186+dx,250],N=[K[0]+68*Math.cos(a),K[1]+68*Math.sin(a)];return hull([118+dx,248],K,20,16,k)+hull(K,N,16,11.5,k)+foot(N,a*180/PI-90+(q.ft||0),sh)},
+ step=(g,dx,k,sh)=>{let H=[118+X+dx,250+Y],K=[H[0]+g.K[0],H[1]+g.K[1]],N=[H[0]+g.A[0],H[1]+g.A[1]];return hull(H,K,19,14.5,k)+hull(K,N,14.5,11,k)+foot(N,g.r,sh)},
+ tor=curve([[92+X,262+Y],A(.12,-24),A(.4,-22),A(.72,-22),A(.93,-15),A(1.03,-4),A(1.01,8+b*.6),A(.8,20+b*2),A(.45,21+b*2.4),A(.12,24),[140+X,264+Y],[116+X,268+Y]]),
+ sh=sp(.84).at(-1,b*1.2),hd=n.at(4),ha=q.head,hp=[hd[0]+Math.sin(ha)*44,hd[1]-Math.cos(ha)*44-b*1.2],
+ sw=w=>{let u=PI/2-w*.95-.05;return[u,u-.28-Math.max(0,w)*.5,.9]},wr={wr:q.wr||0,big:q.big||1};
+ let far=arm(c,[sh[0]+6,sh[1]+1],q.walk!=null?0:q.fh||[q.h[0]+(q.hf||13),q.h[1]-1],1,Object.assign({far:1,j:q.walk!=null?sw(g1.th):0},wr)),near=arm(c,sh,q.h,1,Object.assign({j:q.walk!=null?sw(g2.th):0},wr)),
+ base=q.walk!=null?`<ellipse cx="140" cy="346" rx="70" ry="6" fill="#dcc7a2"/>`+step(g2,4,c.P2,'#e9ddca')+step(g1,0,c.P,c.C):flo(140)+`<path d="M82 176Q76 220 86 262" stroke="${W1}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M96 272L88 344M170 272L178 344" stroke="${W2}" stroke-width="8" stroke-linecap="round"/><rect x="78" y="264" width="110" height="13" rx="6.500" fill="${W1}"/>`+leg(12,c.P2,'#e9ddca')+leg(0,c.P,c.C);
+ let cup=q.cup?`<g transform="translate(${F(q.h[0]+17,q.h[1]-6)})"><path d="M-12 -14H14L11.500 11Q11 15 7 15H-4Q-8 15 -9 11Z" fill="#fffdf6" stroke="#cbb796" stroke-width="1.800"/><path d="M-10 -10H12" stroke="#d99a4e" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#fffdf6" stroke-width="3.600" stroke-linecap="round"><path d="M-3 -21q-5 -6 0 -12t0 -11" opacity="${.35+.5*Math.abs(Math.sin(q.t))}"/><path d="M7 -21q-5 -6 0 -12t0 -11" opacity="${.35+.5*Math.abs(Math.cos(q.t))}"/></g></g>`:'';
+ return base+far+hull(sp(.92).at(2),lp(hd,hp,.5),11,10,c.S)+`<path d="${tor}" fill="${c.T}"/><path d="M${F(...sp(1.02).at(-8))}Q${F(...sp(1.0).at(2),...sp(.99).at(10))}" stroke="${c.C}" stroke-width="6" stroke-linecap="round" fill="none"/>`+head(c,man,hp[0],hp[1],ha,q.yaw,q.eye,q.mood,q.wob||0)+cup+near}
+/* 앞을 보고 앉은 모습 */
+function front(c,man,q){let sp=spine([150,250],84,0,q.a),A=(t,r)=>sp(t).at(r),n=sp(1),
+ leg=s=>hull([150+s*17,256],[150+s*24,276],20,17.5,c.P)+hull([150+s*24,280],[150+s*21,322],15,11,c.P2)+hull([150+s*24,268],[150+s*24,277],17.5,17,c.P)+`<path d="M${150+s*21-12} 325H${150+s*21+12}Q${150+s*21+16} 346 ${150+s*21} 346Q${150+s*21-16} 346 ${150+s*21-12} 325Z" fill="${c.C}"/>`,
+ tor=curve([[114,262],A(.2,-33),A(.5,-31),A(.78,-34),sp(.9).at(-30+(q.sw||0)*.8,(q.clasp||0)*4+(q.su||0)*.9),sp(1.03).at(-13),sp(1.04).at(0),sp(1.03).at(13),sp(.9).at(30-(q.sw||0)*.8,(q.clasp||0)*4+(q.su||0)*.9),A(.78,34),A(.5,31),A(.2,33),[186,262],[150,270]]),
+ ha=q.a+q.tilt,b=n.at(0),hp=[b[0]+Math.sin(ha)*44,b[1]-Math.cos(ha)*44],
+ kk=q.clasp||0,su=q.su||0,sw=q.sw||0,sl=sp(.8).at(-25+sw,kk*5+su),sr=sp(.8).at(25-sw,kk*5+su),bh=(x,y)=>[hp[0]+Math.cos(ha)*x-Math.sin(ha)*y,hp[1]+Math.sin(ha)*x+Math.cos(ha)*y],
+ al=arm(c,sl,0,0,{j:blend(ik(sl,TL,1,.92),ik(sl,bh(-25,-1),-1,1.2),kk,1)}),ar=arm(c,sr,0,0,{th:-1,j:blend(ik(sr,TR,-1,.92),ik(sr,bh(25,-1),1,1.2),kk,-1)}),bk=kk>.7;
+ return flo(150)+`<rect x="106" y="172" width="88" height="88" rx="20" fill="${W2}"/><path d="M112 272L106 344M188 272L194 344" stroke="${W2}" stroke-width="8" stroke-linecap="round"/><rect x="98" y="262" width="104" height="14" rx="7" fill="${W1}"/>`+leg(-1)+leg(1)
+ +hull(sp(.92).p,lp(b,hp,.5),12,11,c.S)+`<path d="${tor}" fill="${c.T}"/><path d="M${F(...sp(1.02).at(-14))}Q${F(...sp(.9).at(0),...sp(1.02).at(14))}" stroke="${c.C}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${F(...sp(.9).p)}Q${F(...sp(.45).p,150,266)}" stroke="${c.T2}" stroke-width="2" fill="none"/>`+[.62,.3].map(t=>`<circle cx="${F(sp(t).at(6)[0])}" cy="${F(sp(t).at(6)[1])}" r="2.600" fill="${c.C}"/>`).join('')
+ +(bk?al+ar:'')+head(c,man,hp[0],hp[1],ha,q.yaw,q.eye,q.mood,q.wob||0)+(bk?'':al+ar)}
+
+return{side:side,front:front,ST:ST,spine:spine}})();
 /* 쉬는 화면: 관절을 계산해 몸 전체가 함께 움직이게 그림 */
 var F=$('full'),lit=false,raf=0,lastT=0,still=matchMedia('(prefers-reduced-motion: reduce)');
-var P0={lean:0,sx:0,sy:0,hd:0,hu:0,br:0,kn:90,ft:0,hx:306,hy:291,eye:1,wr:0,yaw:0,tk:0,nk:0,sn:0,up:0,ls:0,hs:0,vx:110,vy:86,vw:310,vh:306},P=Object.assign({},P0);
 function sm(a,b,x){x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}
 function hump(a,b,c,d,x){return sm(a,b,x)*(1-sm(c,d,x))}
-function pose(v,id,f,per){var t=performance.now()/1000,p=Object.assign({},P0),b=.5-.5*Math.cos(t*2*Math.PI/6.5),sec=f*per/1000,k=Math.max(1,Math.round(per/8000));p.br=(b-.5)*.9;p.eye=(t%4.7)<.16?0:1;
- /* 고르는 화면: 허리 펴기의 첫 자세와 똑같이 굽은 채로 두어, 누르면 그대로 펴지기 시작함 */
- if(v==='due'){p.hu=1;p.lean=14;p.nk=20;p.hd=-22;p.br=.2;p.hx=322;p.vx=124;p.vw=345;return p}
- if(v==='done'||!id){p.hx=300;p.hy=240+(1-b)*7;p.cup=1;p.eye=b>.35?0:1;p.lean=-2;return p}
- if(id==='gaze'){/* 먼 곳을 보며 숨쉬기: 한 번에 10초쯤 */
- k=Math.max(1,Math.round(per/10000));var c=f*k%1,w=sm(0,.42,c)*(1-sm(.48,.92,c)),o=hump(.62,.9,.95,1,c);p.br=w*1.9-o*1.7;p.tk=o;p.sy=-w*5+o*2;p.hd=-2-w*2;p.lean=-w*3+o;p.ring=1;p.tx=f<.17?0:c<.46?1:2}
- else if(id==='limb'){/* 다리를 뻗은 채 손목과 발끝을 함께 당기고, 함께 내림 */
- var u=hump(.01,.13,.91,1,f),x=(f-.13)/.77*3,on=x>=0&&x<3,cy=on?x%1:0,q1=on?hump(0,.2,.34,.52,cy):0,q2=on?hump(.5,.7,.84,1,cy):0;p.kn=90-83*u;p.ft=16*u-30*q1+24*q2;p.wr=-85*q1+85*q2;p.hs=u;p.lean=-4*u;p.hd=3*u;p.hx=306+48*u;p.hy=291-52*u;p.pull=q1;p.vx=122;p.vw=322;p.tx=on?'위로 당겼다가 아래로 쭉 펴요 ('+(Math.floor(x)+1)+'/3)':f<.5?'다리와 팔을 쭉 뻗고':'편하게 내려놓아요'}
- else if(id==='posture'){/* 쉼 준비: 옆(굽음) + 앞모습 작은 동그라미를 함께 띄움. 굽음 - 어깨 말림 - 등 뒤 표시 - 펴기 - 가슴 열기 - 바른 자세 */
- var g=sm(.25,.5,f),o=1-g,c=sm(.6,.76,f);p.hu=o;p.lean=14*o-2*g;p.nk=20*o;p.hd=-22*o-g;p.hx=306+16*o;p.br=.2+g*.5;p.sn=1-c;p.up=g;p.ls=1;p.vx=124;p.vw=345;p.sc=f<.23?1:f<.57?3:f<.85?4:5;p.tx=[0,0,0,1,2,3][p.sc]}
- else if(id==='walk'){p.lean=2;p.vx=80;p.vy=94;p.vw=350;p.vh=352}
- else if(id==='shoulder'){var a=sec*2*Math.PI/2.7;p.sx=Math.cos(a)*9;p.sy=Math.sin(a)*9;p.lean=Math.cos(a)*1.6;p.hd=-Math.cos(a)*2;p.eye=0;p.vx=152;p.vy=92;p.vw=226;p.vh=223}
- else if(id==='neck'){var ny=f*2%1;p.yaw=-hump(.04,.22,.4,.56,ny)+hump(.42,.62,.82,.98,ny);p.tx='고개를 좌우로 천천히 돌려요 ('+(f<.5?1:2)+'/2)'}
- else p.eye=0;return p}
-function pt(x,y,d){var r=d*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[246+(x-246)*c-(y-306)*s,306+(x-246)*s+(y-306)*c]}
 function n1(x){return x.toFixed(1)}
-function limb(S,hx,hy,l1,l2){var dx=hx-S[0],dy=hy-S[1],d=Math.min(l1+l2-.5,Math.hypot(dx,dy)),g=Math.atan2(dy,dx),a=Math.acos(Math.max(-1,Math.min(1,(l1*l1+d*d-l2*l2)/(2*l1*d)))),E=[S[0]+l1*Math.cos(g+a),S[1]+l1*Math.sin(g+a)],H=[S[0]+d*Math.cos(g),S[1]+d*Math.sin(g)];return[E,H]}
-function tube(A,B,D,w0,w1,w2,c){var u=Math.hypot(A[0]-B[0],A[1]-B[1]),v=Math.hypot(D[0]-B[0],D[1]-B[1]),m=.42,a=[B[0]+(A[0]-B[0])*m,B[1]+(A[1]-B[1])*m],d=[B[0]+(D[0]-B[0])*m,B[1]+(D[1]-B[1])*m],L=[],Q=[],i,t;
- for(i=0;i<6;i++){t=i/6;L.push([A[0]+(a[0]-A[0])*t,A[1]+(a[1]-A[1])*t])}for(i=0;i<=12;i++){t=i/12;L.push([(1-t)*(1-t)*a[0]+2*t*(1-t)*B[0]+t*t*d[0],(1-t)*(1-t)*a[1]+2*t*(1-t)*B[1]+t*t*d[1]])}for(i=1;i<=6;i++){t=i/6;L.push([d[0]+(D[0]-d[0])*t,d[1]+(D[1]-d[1])*t])}
- var l=[],r=[],n=L.length;for(i=0;i<n;i++){var p=L[Math.max(0,i-1)],q=L[Math.min(n-1,i+1)],h=Math.hypot(q[0]-p[0],q[1]-p[1])||1,x=-(q[1]-p[1])/h,y=(q[0]-p[0])/h;t=i/(n-1);var w=(t<.5?w0+(w1-w0)*t*2:w1+(w2-w1)*(t-.5)*2)/2;l.push(n1(L[i][0]+x*w)+' '+n1(L[i][1]+y*w));r.unshift(n1(L[i][0]-x*w)+' '+n1(L[i][1]-y*w))}
- return'<path d="M'+l.concat(r).join('L')+'Z" fill="'+c+'" stroke="'+c+'" stroke-width="1"/><circle cx="'+n1(A[0])+'" cy="'+n1(A[1])+'" r="'+n1(w0/2+.5)+'" fill="'+c+'"/>'}
-function arm(S,hx,hy,c,wr,hs){var r=limb(S,hx,hy,63,54),E=r[0],H=r[1],an=Math.atan2(H[1]-E[1],H[0]-E[0]),W=[E[0]+(H[0]-E[0])*.86,E[1]+(H[1]-E[1])*.86];
- return'<path d="M'+n1(E[0]+(H[0]-E[0])*.6)+' '+n1(E[1]+(H[1]-E[1])*.6)+'L'+n1(H[0])+' '+n1(H[1])+'" stroke="#f5cfae" stroke-width="10.5"/><g transform="translate('+n1(H[0])+' '+n1(H[1])+') rotate('+n1(an*57.3+(wr||0))+')">'+(holding?'':hs>.12?'<g transform="scale('+(.42+.24*hs).toFixed(2)+')"><path d="M-6 -9L4 -10.5L30 -12.5Q48 -12 66 -6Q74 -2 68 4Q52 9 36 11L10 11L-6 9Z" fill="#f5cfae"/><path d="M42 0H64" stroke="#e3ab85" stroke-width="2"/><path d="M14 8L38 17" stroke="#e3ab85" stroke-width="10.5"/><path d="M12 7L38 17" stroke="#f5cfae" stroke-width="7.5"/></g>':'<path d="M-4 -5.5Q8 -8.5 16 -4.5Q21 -1 17 4Q8 8 -4 5.5Z" fill="#f5cfae"/><path d="M2 4Q8 9.500 13 7.5" stroke="#dfa984" stroke-width="4.8"/><path d="M1 3Q8 9 13 7" stroke="#f5cfae" stroke-width="3.6"/>')+'</g>'+tube(S,E,W,21,17,13.5,c)}
-function foot(A,ro,sh){return'<g transform="translate('+n1(A[0])+' '+n1(A[1])+') rotate('+n1(ro)+')"><path d="M-11 1Q-11 -8 0 -8Q9 -8 15 -3Q31 0 33 8Q33 13 27 13H-8Q-13 12 -11 1Z" fill="'+sh+'"/><path d="M-11 12.5H31" stroke="#fffaf0" stroke-width="2.6"/></g>'}
-function leg(ox,oy,kn,ft,c,sh){var r=kn*Math.PI/180,K=[336+ox,307+oy-(90-kn)*.05],A=[K[0]+59*Math.cos(r),K[1]+59*Math.sin(r)];return foot(A,kn-90+ft,sh)+tube([238+ox,304+oy],K,[A[0]-3*Math.cos(r),A[1]-3*Math.sin(r)],30,27,20,c)}
-/* 걷기: 디딘 발이 늘 바닥에 닿도록 몸 높이를 맞춤 */
-function gait(q){var c=Math.cos(q),s0=Math.sin(q),th=(21*c+2)*Math.PI/180,k=(5+48*Math.pow(Math.max(0,-Math.sin(q+.3)),1.4))*Math.PI/180,K=[Math.sin(th)*60,Math.cos(th)*60],s=th-k,A=[K[0]+Math.sin(s)*58,K[1]+Math.cos(s)*58],r=-12*Math.pow(Math.max(0,c),2)+20*Math.pow(Math.max(0,-c),1.6)+36*Math.pow(Math.max(0,-s0),1.6),R=r*Math.PI/180;
- return{K:K,A:A,r:r,th:th,low:A[1]+Math.max(-11*Math.sin(R),31*Math.sin(R))+13*Math.cos(R)}}
-function walk(p){var q=performance.now()/1000*2*Math.PI/1.7,a=gait(q),b=gait(q+Math.PI),dy=437-306-Math.max(a.low,b.low);
- [[a,'legA','#5f7d8c','#5a4637',0],[b,'legB','#4d6875','#4a392d',3]].forEach(function(x){var g=x[0],H=[247+x[4],306+dy],K=[H[0]+g.K[0],H[1]+g.K[1]],A=[H[0]+g.A[0],H[1]+g.A[1]],l=Math.hypot(A[0]-K[0],A[1]-K[1]);$(x[1]).innerHTML=foot(A,g.r,x[3])+tube(H,K,[A[0]-(A[0]-K[0])/l*3,A[1]-(A[1]-K[1])/l*3],30,25,19,x[2])});
- $('trunk').setAttribute('transform','translate(0 '+n1(dy)+') rotate('+n1(p.lean)+' 246 306)');
- var S=pt(249,213,p.lean);S[1]+=dy;[[b.th,'armA','#3f8474',0],[a.th,'armB','#366f62',5]].forEach(function(x){var g=x[0]*.95+.06;$(x[1]).innerHTML=arm([S[0]+x[3],S[1]],S[0]+x[3]+Math.sin(g)*110+6,S[1]+Math.cos(g)*108,x[2])})}
+function mx(a,b,k){return a+(b-a)*k}
+function so(t){return Math.sin(t)}
+function ar(d,o){return o<.03?'':'<path d="'+d+'" fill="none" stroke="#fffdf6" stroke-width="10" opacity="'+Math.min(1,o).toFixed(2)+'"/><path d="'+d+'" fill="none" stroke="#ea8640" stroke-width="5" opacity="'+Math.min(1,o).toFixed(2)+'"/>'}
+/* 장면 하나를 그림. v: 화면, id: 동작, f: 동작 안에서 지난 비율, sec: 지난 초 */
+var tip='';
+function scene(v,id,f,per){var t=performance.now()/1000,c=RIG.ST[who()],m=who()==='m',sec=f*per/1000,bx=t%4.3,eye=bx>4.1?Math.abs((bx-4.2)/.1):1,br=so(t*2*Math.PI/5),k,l,u,x;
+ var S=function(o){return RIG.side(c,m,Object.assign({lean:-.03,a:.08,head:0,yaw:.95,eye:eye,mood:.7,br:br*.5,h:[158,232]},o))},Fr=function(o){return RIG.front(c,m,Object.assign({a:0,tilt:0,yaw:0,eye:eye,mood:.65},o))};
+ /* 고르는 화면: 허리 펴기의 첫 자세와 똑같이 굽은 채로 두어, 누르면 그대로 펴지기 시작함 */
+ if(v==='due'){tip='';return S({lean:-.22,a:1+br*.02,head:.42+br*.015,eye:.1,mood:-.45})+drop((t%3.4)/3.4)}
+ if(v==='done'||!id){k=.5-.5*Math.cos(t*2*Math.PI/6);return S({h:[mx(158,154,k),mx(212,198,k)],hf:16,cup:1,t:t,eye:k>.6?.1:eye,mood:.8,head:.05*k,a:.1})}
+ if(id==='posture'){/* 굽은 자세 - 등 펴기 - 가슴 열기. 끝까지 옆모습 */
+  k=sm(.2,.46,f);l=sm(.23,.5,f);u=hump(.56,.72,.86,.98,f);tip=f<.2?'지금 이 자세인가요?':f<.54?'등을 곧게 펴고':f<.86?'가슴도 활짝 펴요':'이 자세로 시작해요';
+  return S({lean:mx(-.22,-.03,k)-.07*u,a:mx(1,.08,k)-.1*u,head:mx(.42,0,l)-.05*u,eye:u>.6?.1:k>.95?eye:mx(.1,1,Math.min(1,k*1.5)),mood:mx(-.45,.75,k),br:.5*br+u*3,wob:(k-l)*2,h:[mx(160,158,k)-8*u,mx(231,232,k)]})+(k<.4?drop(.3,1-k*2.5):'')+ar('M52 252V'+n1(252-98*k)+'M41 '+n1(265-98*k)+'L52 '+n1(252-98*k)+'L63 '+n1(265-98*k),hump(.22,.28,.46,.54,f))+ar('M176 178H200M200 178l-10 -9M200 178l-10 9',u)}
+ if(id==='neck'){/* 돌리기 한 번씩, 그다음 손을 쓰지 않고 어깨 쪽으로 기울이기 한 번씩 */
+  var w=function(x){return-hump(.03,.11,.18,.26,x)+hump(.24,.32,.39,.47,x)},g=function(x){return hump(.51,.6,.68,.75,x)-hump(.75,.84,.92,.99,x)};u=w(f);k=g(f);tip=f<.49?'고개를 좌우로 천천히 돌려요':'귀가 어깨에 가까워지게 기울여요';
+  return Fr({yaw:u,tilt:.34*k+.03*u,a:.03*k,eye:Math.abs(k)>.7?.1:eye,mood:.7,wob:(w(f)-w(f-.012))*6+(k-g(f-.012))*5})+ar('M92 78Q64 84 58 112M58 112l-9 -11M58 112l12 -7',-u)+ar('M208 78Q236 84 242 112M242 112l9 -11M242 112l-12 -7',u)+ar('M196 62Q222 70 232 94M232 94l3 -14M232 94l-13 -6',k)+ar('M104 62Q78 70 68 94M68 94l-3 -14M68 94l13 -6',-k)}
+ if(id==='shoulder'){/* 어깨 돌리기 두 번 - 머리 뒤에 깍지 끼고 팔꿈치 벌리기 - 그대로 좌우로 기울이기 */
+  if(f<.32){u=f/.32*4*Math.PI;k=hump(0,.03,.28,.32,f);tip='어깨를 크게 돌려요';return Fr({su:k*(2.5-5.5*Math.cos(u)),sw:k*(3*so(u)),eye:k>.5?.1:eye,mood:.75})+ar('M82 200Q56 184 66 158Q74 144 92 146M92 146l-12 -7M92 146l-10 10M218 200Q244 184 234 158Q226 144 208 146M208 146l12 -7M208 146l10 10',k)}
+  k=hump(.33,.45,.92,1,f);var e=function(x){return hump(.57,.64,.69,.75,x)-hump(.74,.81,.86,.92,x)};u=e(f);l=e(f-.012);x=hump(.44,.48,.54,.58,f);tip=f<.57?'머리 뒤에 깍지 끼고 팔꿈치를 벌려요':'그대로 옆으로 기울여요';
+  return Fr({clasp:k,a:u*.34,tilt:l*.06,yaw:l*.3,su:x*1.5,sw:-x*2,eye:x>.5||Math.abs(u)>.4?.1:eye,mood:k>.7?1:.7,wob:(l-u)*4})+ar('M58 160H34M34 160l10 -9M34 160l10 9M242 160H266M266 160l-10 -9M266 160l-10 9',x)}
+ if(id==='limb'){/* 다리를 뻗은 채 손목과 발끝을 함께 당기고, 함께 내림 */
+  var y=(f-.13)/.77*3,on=y>=0&&y<3,cy=on?y%1:0,q1=on?hump(0,.2,.34,.52,cy):0,q2=on?hump(.5,.7,.84,1,cy):0;u=hump(.01,.13,.91,1,f);tip=on?'위로 당겼다가 아래로 쭉 펴요 ('+(Math.floor(y)+1)+'/3)':f<.5?'다리와 팔을 쭉 뻗고':'편하게 내려놓아요';
+  return S({kn:90-82*u,ft:12*u-30*q1+34*q2,h:[mx(158,232,u),mx(232,186,u)],hf:13-7*u,wr:-78*q1+72*q2,big:1+.3*u,lean:-.03-.05*u,mood:.75})+ar('M300 252Q312 230 300 208M300 208l-3 14M300 208l13 7',q1)+ar('M306 218Q316 240 304 262M304 262l-3 -14M304 262l13 -6',q2)}
+ if(id==='gaze'){/* 먼 곳을 보며 숨쉬기 */
+  k=Math.max(1,Math.round(per/10000));var h=f*k%1,z=sm(0,.42,h)*(1-sm(.48,.92,h));x=hump(.55,.65,.86,.96,h);tip=f<.17?'화면에서 눈을 떼고 먼 곳을 보세요':h<.46?'천천히 들이쉬고':'길게 내쉬어요';
+  return'<circle cx="138" cy="190" r="'+n1(142+16*z)+'" fill="none" stroke="#fffdf6" stroke-width="6"/>'+S({h:[141,213],fh:[171,231],br:z*3.2-x,lean:-.03-.05*z+.02*x,a:.08-.03*z,head:-.05-.04*z,yaw:1,mood:.8})+(x>.05?'<g fill="none" stroke="#fffdf6" stroke-width="4.500" opacity="'+x.toFixed(2)+'"><path d="M'+n1(178+20*x)+' 148q10 -7 20 0t20 0M'+n1(180+20*x)+' 160q8 -5 16 0t16 0"/></g>':'')}
+ if(id==='walk')return RIG.side(c,m,{walk:t*2*Math.PI/1.5,lean:.03,a:.03,head:0,yaw:.95,eye:eye,mood:.8,br:0,wob:so(t*4*Math.PI/1.5)*.4});
+ return S({eye:.1,mood:.8})}
+/* 지친 표정 옆의 땀 한 방울 */
+function drop(k,o){return'<path d="M214 '+n1(94+16*k)+'q-9 12 0 17q9 -5 0 -17Z" fill="#86bfdd" opacity="'+(o==null?Math.min(1,k*6,(1-k)*3):o).toFixed(2)+'"/>'}
+/* 타이머 화면: 시간이 갈수록 조금씩 구부정해짐 */
+function sitter(k,tired){var c=RIG.ST[who()],m=who()==='m';return RIG.side(c,m,{lean:mx(-.03,-.2,k),a:mx(.08,.95,k),head:mx(0,.4,k),yaw:.95,eye:tired?.45:1,mood:tired?-.3:mx(.75,.1,k),h:[158,232]})}
 /* 시선: 눈높이의 먼 산꼭대기까지 점이 멀어지며 작아짐 */
-function look(now){var g=$('gaze'),m=$('fig').getScreenCTM(),e=$('eyeO').getScreenCTM(),bd=$('peak').getBoundingClientRect();if(!m||!e)return;var inv=m.inverse(),c=g.children,n=c.length,to=function(x,y){return new DOMPoint(x,y).matrixTransform(inv)},A=new DOMPoint(296,142).matrixTransform(e),a=to(A.x,A.y),px=bd.left+bd.width*.5,vis=px<innerWidth-10&&px>A.x+60,z=vis?to(px-6,bd.top-3):to(innerWidth*.95,A.y-10),w=now/1400%1;
- for(var i=0;i<n;i++){var t=(i+w)/n,x=a.x+(z.x-a.x)*t,y=a.y+(z.y-a.y)*t-Math.sin(t*Math.PI)*3;c[i].setAttribute('cx',n1(x));c[i].setAttribute('cy',n1(y));c[i].setAttribute('r',(2.5-1.7*t).toFixed(2));c[i].style.opacity=Math.min(1,t*12,(1-t)*8)}}
-function show(id,o){$(id).style.opacity=o?1:0}
-function paint(p){$('fig').setAttribute('viewBox',[p.vx,p.vy,p.vw,p.vh].map(n1).join(' '));
- var sx=p.sx+3*p.hu,sy=p.sy+2*p.hu,b=p.br,hx=p.sx*.55+1*p.hu,hy=p.sy*.4+2*p.hu;
- $('trunk').setAttribute('transform','rotate('+n1(p.lean)+' 246 306)');
- $('head').setAttribute('transform','translate('+n1(hx)+' '+n1(hy-b*1.5)+') rotate('+n1(p.nk+p.hd*.35)+' 250 204)');$('skull').setAttribute('transform','rotate('+n1(p.hd*.65)+' 250 164)');
- var T=p.tk;var U=p.hu,X=sx*.6,Y=sy*.7;$('torso').setAttribute('d','M224 314Q217 313 218 304C219 290 '+n1(222-2*U)+' 280 '+n1(221-3*U)+' 262C'+n1(219-4*U-b*1.6)+' 240 '+n1(221-1*U-b*1.6)+' 217 '+n1(236+X)+' '+n1(204+Y-b)+'Q'+n1(251+X)+' '+n1(196+Y-b*1.5)+' '+n1(266+X)+' '+n1(204+Y-b)+'C'+n1(277+b*4+X*.7)+' 214 '+n1(281+b*5-2*U)+' 234 '+n1(277+b*5-T*4)+' 256C'+n1(274+b*5-T*7+3*U)+' 274 '+n1(274+b*3-T*4+3*U)+' 294 280 312Z');
- $('eyeO').setAttribute('ry',n1(3.6*Math.max(0,p.eye)));$('eyeO').style.opacity=p.eye>.25?1:0;$('eyeC').style.opacity=p.eye>.25?0:1;
- var S=pt(249+sx,213+sy-b*1.5,p.lean);$('armA').innerHTML=arm(S,p.hx,p.hy,'#3f8474',p.wr,p.hs);$('armB').innerHTML=arm([S[0]+7,S[1]+5],p.hx+15-11*p.hs+(holding?12:0),p.hy+2+2*p.hs,'#366f62',p.wr,p.hs);
- $('legA').innerHTML=leg(0,0,p.kn,p.ft,'#5f7d8c','#5a4637');$('legB').innerHTML=leg(12,-3,p.kn,p.ft,'#4d6875','#4a392d');
- $('cup').setAttribute('transform','translate('+n1(p.hx+14)+' '+n1(p.hy-5)+')');
- $('hPalm').setAttribute('transform','rotate('+n1(p.wr)+' 104 78)');$('hFing').setAttribute('transform','rotate('+n1(p.wr*.13)+' 136 77)');
- var y=p.yaw,tr=y*27*Math.PI/180,n=p.sn,W=70-17*n,sy2=n*7,hy2=n*10;$('nHead').setAttribute('transform','translate('+n1(y*1.5)+' '+n1(hy2)+')');$('faceG').setAttribute('transform','translate('+n1(y*6)+' 0)');
- $('nSkin').setAttribute('d','M87 '+n1(80+hy2)+'V'+n1(100+sy2)+'Q86 '+n1(110+sy2)+' 72 '+n1(115+sy2)+'L100 '+n1(134+sy2)+'L128 '+n1(115+sy2)+'Q114 '+n1(110+sy2)+' 113 '+n1(100+sy2)+'V'+n1(80+hy2)+'Z');
- $('nBody').setAttribute('d','M'+n1(100-W+6)+' 186L'+n1(100-W+4)+' '+n1(134+sy2)+'Q'+n1(100-W+4)+' '+n1(119+sy2)+' 80 '+n1(110+sy2)+'Q84 '+n1(125+sy2)+' 100 '+n1(125+sy2)+'Q116 '+n1(125+sy2)+' 120 '+n1(110+sy2)+'Q'+n1(100+W-4)+' '+n1(119+sy2)+' '+n1(100+W-4)+' '+n1(134+sy2)+'L'+n1(100+W-6)+' 186Z');
- [['nArmL',-1],['nArmR',1]].forEach(function(x){var s=x[1];$(x[0]).setAttribute('d','M'+n1(100+s*(W-15))+' '+n1(133+sy2)+'Q'+n1(100+s*(W-5-6*n))+' 154 '+n1(100+s*(W-6-9*n))+' 190')});
- F.querySelectorAll('.ft').forEach(function(g){var a=Math.asin(g.dataset.x/33);g.setAttribute('transform','translate('+n1(100+33*Math.sin(a+tr))+' 0) scale('+(Math.max(.3,Math.cos(a+tr)/Math.cos(a))).toFixed(2)+' 1)')});
- F.querySelectorAll('.nEye').forEach(function(e){e.setAttribute('ry',n1(Math.max(.5,3.6*p.eye)))});
- var nb=100+33*Math.sin(tr),nq=1-Math.abs(y);$('nNose').setAttribute('d','M'+n1(nb)+' 61Q'+n1(nb+y*2)+' 66 '+n1(nb+y*6-2*nq)+' 70.5H'+n1(nb+2*nq));$('nHair').setAttribute('transform','translate('+n1(y*4)+' 0)');
- /* 귀: 가까워지는 쪽은 얼굴 옆면으로 따라 들어오고, 멀어지는 쪽은 얼굴 뒤로 숨음 */
- var L=71.5+(y>0?y*8.5:y*2-y*4),Q=128.5+(y<0?y*8.5:y*2-y*4);['earLu','earLo'].forEach(function(e){$(e).setAttribute('transform','translate('+n1(L)+' 0) scale(-1 1)')});['earRu','earRo'].forEach(function(e){$(e).setAttribute('transform','translate('+n1(Q)+' 0)')});
- $('earLo').style.opacity=Math.min(1,Math.max(0,y*5));$('earRo').style.opacity=Math.min(1,Math.max(0,-y*5));
- var tl='rotate('+n1(p.lean)+' 246 306)';$('aBk').setAttribute('transform',tl);var top=296-150*p.up,ud='M205 296V'+n1(top)+'M193 '+n1(top+13)+'L205 '+n1(top)+'L217 '+n1(top+13);F.querySelectorAll('.u').forEach(function(e){e.setAttribute('d',ud)})}
+function look(now){var m=$('fig').getScreenCTM(),bd=$('peak').getBoundingClientRect(),g=$('gaze'),i;if(!m)return;if(!g.children.length)for(i=0;i<15;i++)g.appendChild(document.createElementNS('http://www.w3.org/2000/svg','circle'));
+ var inv=m.inverse(),c=g.children,n=c.length,to=function(x,y){return new DOMPoint(x,y).matrixTransform(inv)},A=new DOMPoint(174,126).matrixTransform(m),a=to(A.x,A.y),px=bd.left+bd.width*.5,vis=px<innerWidth-10&&px>A.x+60,z=vis?to(px-6,bd.top-3):to(innerWidth*.95,A.y-10),w=now/1400%1;
+ for(i=0;i<n;i++){var t=(i+w)/n;c[i].setAttribute('cx',n1(a.x+(z.x-a.x)*t));c[i].setAttribute('cy',n1(a.y+(z.y-a.y)*t-Math.sin(t*Math.PI)*3));c[i].setAttribute('r',(3.2-2.1*t).toFixed(2));c[i].style.opacity=Math.min(1,t*12,(1-t)*8)}}
 /* 작은 창이 떠 있으면 이 탭이 가려져 있어도 그 창의 시계로 계속 그림 */
 var rafW=null,miniT=0;
 function mini(now){if(!pip||now-miniT<30)return;miniT=now;var h=pip.document.querySelector('.mini');if(!h)return;var g=$('fig').cloneNode(true);h.replaceChildren(pip.document.importNode(g,true))}
 function rewake(){if(raf&&rafW)try{rafW.cancelAnimationFrame(raf)}catch(e){}raf=0;wake()}
-function frame(){var now=performance.now();raf=0;if(F.hidden||document.hidden&&!pip)return;var v=F.dataset.v,s=v==='rest'?step():null,id=s&&s.items[s.i]?s.items[s.i].id:'',f=s?s.f:0,q=pose(v,id,f,s?s.per:8000),dt=Math.min(.1,(now-lastT)/1000||.016),k=still.matches?1:1-Math.exp(-dt/.16);lastT=now;
- if(snap||(id==='posture'&&(was!=='posture'&&was!==''||f<lastF))){Object.assign(P,q);snap=false}lastF=f;Object.keys(P0).forEach(function(n){var e=n==='eye'?Math.min(1,k*2.4):n[0]==='v'?k*.3:k;P[n]+=(q[n]-P[n])*e});holding=!!q.cup;paint(P);if(id==='gaze')look(now);if(id==='walk')walk(P);F.classList.toggle('walk',id==='walk');['chair','chair2'].forEach(function(x){show(x,id!=='walk')});show('shW',id==='walk');show('aBk',id==='posture'&&q.sc===1);show('aUpB',id==='posture'&&q.sc===3);show('aOut',id==='posture'&&q.sc===4);
- var LN={neck:'vNeck',posture:'vNeck'},ins=id==='posture',lens=LN[id];if(lens&&!LN[was])P.ls=ins?1:0;if(!lens)P.ls=lsWas;lsWas=P.ls;was=id;var z=1-.6*P.ls;$('lens').setAttribute('transform','translate('+n1(265+138*P.ls)+' '+n1(236-84*P.ls)+') scale('+z.toFixed(3)+') translate(-265 -236)');show('insR',ins&&(q.sc===1||q.sc===4));show('seat',!lens||ins);show('lens',!!lens);['vHand','vNeck'].forEach(function(x){if(lens)show(x,x===lens)});
- show('cup',!!q.cup);show('aSh',id==='shoulder');show('aLg',id==='limb'&&q.pull>.4);show('gaze',id==='gaze');show('ring',id==='gaze');if(id==='gaze')$('ring').setAttribute('r',n1(100+P.br*13));
- show('aUp',P.wr<-12);show('aDn',P.wr>12);show('aL',P.yaw<-.12);show('aR',P.yaw>.12);
- if(id==='gaze')put($('fl2'),['화면에서 눈을 떼고 먼 곳을 보세요','천천히 들이쉬고','길게 내쉬어요'][q.tx]);if(id==='limb'||id==='neck')put($('fl2'),q.tx);
- if(id==='posture')put($('fl2'),['지금 이 자세인가요?','등을 곧게 펴고','가슴도 활짝 펴요','이 자세로 시작해요'][q.tx]);
+/* 장면이 바뀔 때는 앞 그림이 옅어지며 다음 그림으로 이어짐 */
+var was='',lastF=0,fade=0,old='',shot='';
+function frame(){var now=performance.now();raf=0;if(F.hidden||document.hidden&&!pip)return;var v=F.dataset.v,s=v==='rest'?step():null,it=s&&s.items[s.i],id=it?it.id:'',f=s?s.f:0,key=v+id+(id==='shoulder'?f<.32:'')+who();lastT=now;
+ if(was&&key!==was&&!still.matches&&!(was.indexOf('due')===0&&id==='posture')){old=shot;fade=now}was=key;lastF=f;
+ shot=scene(v,id,f,s?s.per:8000);var a=old?1-(now-fade)/420:0;if(a<=0){a=0;old=''}
+ $('fgN').innerHTML=shot;$('fgO').innerHTML=old;$('fgO').setAttribute('opacity',n1(a*a*(3-2*a)*10/10));
+ $('gaze').style.opacity=id==='gaze'?1:0;if(id==='gaze')look(now);F.classList.toggle('walk',id==='walk');
+ if(KNOW.indexOf(id)>=0)put($('fl2'),tip);
  mini(now);wake()}
-var holding=false,was='',lsWas=0,snap=true,lastF=0;
+var KNOW=['posture','neck','shoulder','limb','gaze'];
+/* 그림 속 사람: 고른 값이 먼저, 없으면 주소 끝의 ?w(여성), 그다음 남성 */
+function who(){return C.who||(/[?&]w\b/.test(location.search)?'w':'m')}
 function wake(){if(!raf&&!F.hidden&&(!document.hidden||pip)){rafW=document.hidden&&pip?pip:window;raf=rafW.requestAnimationFrame(frame)}}
-function drawFull(v){var on=v==='due'||v==='rest'||v==='done';if(F.hidden===on){F.hidden=!on;document.querySelector('main').inert=on;document.body.style.overflow=on?'hidden':'';if(on){lit=false;snap=true;was='';setTimeout(function(){if(v==='due')$('fyes').focus({preventScroll:true,focusVisible:false})},50)}}
+function drawFull(v){var on=v==='due'||v==='rest'||v==='done';if(F.hidden===on){F.hidden=!on;document.querySelector('main').inert=on;document.body.style.overflow=on?'hidden':'';if(on){lit=false;was='';old='';setTimeout(function(){if(v==='due')$('fyes').focus({preventScroll:true,focusVisible:false})},50)}}
  if(!on)return;if(F.dataset.v!==v){F.dataset.v=v}F.classList.toggle('lit',lit||v!=='due');$('fdue').hidden=v!=='due';$('frest').hidden=v!=='rest';
  var kind=peek?nextKind():R.kind;
  if(v==='due'){put($('fl1'),C.t1||LINE1);put($('fl2'),C.t2||(kind==='stand'?'딱 '+C.rest+'분, 일어나서 함께 움직여요':'딱 '+C.rest+'분, 앉은 채로 따라 하면 돼요'));put($('flater'),C.snooze+'분 더 일하기')}
- else if(v==='rest'){var s=step(),it=s.items[s.i];put($('fl1'),it?(it.good||it.text):s.items.length?'남은 시간은 편히 쉬어요':'잠시 쉬어 주세요');if(!it||['posture','limb','neck','gaze'].indexOf(it.id)<0)put($('fl2'),it&&it.good?it.text:!it&&s.items.length?'차 한 모금 하고 천천히 돌아가요':'');drawCells(F.querySelector('.cells'),s);F.querySelector('.cells').hidden=!!demo;put($('fwork'),demo?'돌아가기':'지금 일하기')}
+ else if(v==='rest'){var s=step(),it=s.items[s.i];put($('fl1'),it?(it.good||it.text):s.items.length?'남은 시간은 편히 쉬어요':'잠시 쉬어 주세요');if(!it||KNOW.indexOf(it.id)<0)put($('fl2'),it&&it.good?it.text:!it&&s.items.length?'차 한 모금 하고 천천히 돌아가요':'');drawCells(F.querySelector('.cells'),s);F.querySelector('.cells').hidden=!!demo;put($('fwork'),demo?'돌아가기':'지금 일하기')}
  else{var m=list(R.kind).map(function(x){return x.part}).filter(Boolean);put($('fl1'),m.length?C.rest+'분 만에 '+m.join(', ').replace(/·/g,'\u2060·\u2060')+'까지 챙겼어요':C.rest+'분, 잘 쉬었어요');put($('fl2'),'다음 차례를 시작할게요')}
  wake()}
 $('fyes').onclick=function(){ready();if(peek){peek=0;draw()}else if(R.phase==='due')rest()};
@@ -449,15 +473,15 @@ $('fwork').onclick=function(){if(demo){demo=null;draw()}else if(R.phase==='rest'
 ['pointerenter','focus'].forEach(function(e){$('fyes').addEventListener(e,function(x){if(e==='focus'&&!$('fyes').matches(':focus-visible'))return;lit=true;F.classList.add('lit')})});
 ['pointerleave','blur'].forEach(function(e){$('fyes').addEventListener(e,function(){lit=false;if(F.dataset.v==='due')F.classList.remove('lit')})});
 
-/* 탭 신호: 일할 때는 찻잔이 차오르고, 쉴 시간에는 초록 바탕이 숨 쉬듯 커졌다 작아짐 */
+/* 탭 신호: 일할 때는 팔을 내린 사람, 쉴 시간에는 주황 바탕에서 팔을 올렸다 내리며 기지개를 켬 */
 var dueAt=0,icon='',lastTitle='';
 function setIcon(svg){if(svg!==icon){icon=svg;$('icon').href='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'+svg+'</svg>')}}
-function cupIcon(line,tea,f){var y=54-34*f;return'<path d="M8 18H46L43 50Q42 56 36 56H18Q12 56 11 50Z" fill="#fff"/>'+(f>0?'<path d="M'+n1(11-(54-y)*.08)+' '+n1(y)+'H'+n1(43+(54-y)*.08)+'L42 52Q41 55 36 55H18Q13 55 12 52Z" fill="'+tea+'"/>':'')+'<path d="M8 18H46L43 50Q42 56 36 56H18Q12 56 11 50ZM46 25Q59 24 57 35Q55 44 44 44" fill="none" stroke="'+line+'" stroke-width="6" stroke-linejoin="round"/>'}
-function restIcon(k){var r=19+13*k,mix=function(a,b){return Math.round(a+(b-a)*k)};return'<circle cx="32" cy="32" r="32" fill="rgb('+mix(255,196)+','+mix(247,240)+','+mix(225,120)+')"/><circle cx="32" cy="32" r="'+n1(r)+'" fill="rgb('+mix(80,14)+','+mix(186,150)+','+mix(120,84)+')"/><g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"><path d="M19 29H40L38 42Q37 45 34 45H25Q22 45 21 42Z" fill="#fff" stroke-width="2"/><path d="M41 31Q48 31 46 36Q45 40 40 39" stroke-width="3.4"/><path d="M26 23Q23 19 26 15M34 23Q31 19 34 15" stroke-width="3.2" opacity="'+n1(.25+.75*k)+'"/></g>'}
+/* k: 0이면 팔을 내리고, 1이면 활짝 올림 */
+function manIcon(bg,k){var g=(118-172*k)*Math.PI/180,x=Math.cos(g)*22,y=Math.sin(g)*22,h=function(s){return'M'+(32+s*9)+' 39L'+n1(32+s*(9+x+k*1.5+(1-k)*14))+' '+n1(39+y*(k>.5?1.15:.8))};return'<rect width="64" height="64" rx="15" fill="'+bg+'"/><circle cx="32" cy="'+n1(21-k)+'" r="10" fill="#fff"/><path d="'+h(-1)+h(1)+'" fill="none" stroke="#fff" stroke-width="7.500" stroke-linecap="round"/><path d="M20 40Q32 30 44 40L42 59H22Z" fill="#fff"/>'}
 function drawTab(){var ph=R.phase,n=Date.now(),t='틈틈이 쉼표';
  if(ph==='due'){if(!dueAt)dueAt=n;var w=(n-dueAt)/1000,min=Math.floor(w/60),seen=!document.hidden,go=!seen&&(w<90||w%60<20);
-  setIcon(restIcon(go?.5-.5*Math.cos(w*2*Math.PI/3.6):1));t=min<5?'🌿 잠깐, 숨 한번 쉬어요':'🌿 '+(Math.round(R.sat||C.minutes)+Math.floor(min/5)*5)+'분째 앉아 있어요'}
- else{dueAt=0;if(ph==='focus'||ph==='paused'){var f=R.snoozed?1:Math.min(1,Math.max(0,1-(ph==='paused'?R.left:R.end-n)/R.total)),soon=view()==='soon';setIcon(cupIcon(soon?'#c4681c':'#285c60',soon?'#f08a2c':'#d99a4e',Math.round(f*12)/12))}else if(ph==='rest'||ph==='done')setIcon(restIcon(1));else setIcon(cupIcon('#285c60','#d99a4e',0))}
+  setIcon(manIcon('#e8662a',go?.5-.5*Math.cos(w*2*Math.PI/3.6):1));t=min<5?'🌿 잠깐, 숨 한번 쉬어요':'🌿 '+(Math.round(R.sat||C.minutes)+Math.floor(min/5)*5)+'분째 앉아 있어요'}
+ else{dueAt=0;if(ph==='focus'||ph==='paused')setIcon(manIcon(view()==='soon'?'#dd9315':'#12875a',0));else if(ph==='rest'||ph==='done')setIcon(manIcon('#12875a',1));else setIcon(manIcon('#12875a',0))}
  if(t!==lastTitle)document.title=lastTitle=t;pace(ph==='due'&&document.hidden?200:500)}
 var wk=null,beat=0;function pace(ms){if(ms!==beat){beat=ms;if(wk)wk.postMessage(ms)}}
 document.addEventListener('visibilitychange',function(){drawTab();rewake()});
@@ -482,6 +506,7 @@ $('open').onclick=openPip;
 $('now').onclick=restNow;
 $('again').onclick=function(){R.phase='ready';R.snoozed=false;peek=0;keep();draw()};
 $('peek').onclick=function(){peek=Date.now()+30000;draw()};
+document.querySelectorAll('#who button').forEach(function(b){b.onclick=function(){C.who=b.dataset.g;save();draw()}});
 document.querySelectorAll('#sound button').forEach(function(b){b.onclick=function(){C.sound=Number(b.dataset.s);save();ready();draw();if(C.sound)beep()}});
 /* 새로 고친 뒤에도 화면을 한 번 누르면 소리가 준비됨 */
 ['pointerdown','keydown'].forEach(function(e){document.addEventListener(e,ready,{passive:true})});
