@@ -42,12 +42,12 @@ AI가 초안을 순식간에 써 주는 시대입니다. 만드는 속도가 빨
 
 | | |
 |---|---|
-| ![목](images/neck.png) | ![어깨](images/shoulder.png) |
+| ![허리](images/back.png) | ![어깨](images/shoulder.png) |
 | ![손목·다리](images/limb.png) | ![눈·심호흡](images/gaze.png) |
 
-- **허리**: 굽은 등을 곧게 펴고 가슴을 엽니다.
-- **목**: 고개를 좌우로 천천히 돌리고, 귀가 어깨에 가까워지게 기울입니다.
-- **어깨**: 어깨를 크게 돌린 뒤, 머리 뒤에 깍지를 끼고 옆으로 기울입니다. 팔을 높이 들지 않아 사무실에서도 부담이 적습니다.
+- **허리**: 굽은 등을 펴고, 머리 뒤에 깍지를 낀 채 윗몸을 돌리고 옆으로 기울입니다. 두 팔을 하늘로 쭉 뻗지 않아 사무실에서도 부담이 적습니다.
+- **목**: 고개를 좌우로 천천히 돌리고, 어깨를 귀 가까이 으쓱 올렸다 툭 내립니다.
+- **어깨**: 위로, 뒤로, 앞으로 이어 가며 크게 돌립니다.
 - **손목·다리**: 팔다리를 뻗어 손목과 발끝을 당겼다가 폅니다.
 - **눈·심호흡**: 먼 산을 바라보며 깊이 숨을 쉽니다.
 
@@ -120,9 +120,9 @@ AI can now draft in seconds. The faster things are made, **the more it matters t
 
 Every 25 minutes, follow the pictures for one minute without leaving your chair.
 
-- **Back**: straighten up and open your chest
-- **Neck**: turn slowly from side to side, then tilt your ear toward each shoulder
-- **Shoulders**: roll them, then clasp your hands behind your head and lean to each side
+- **Back**: straighten up, clasp your hands behind your head, then turn and lean to each side
+- **Neck**: turn slowly from side to side, then lift your shoulders toward your ears and let them drop
+- **Shoulders**: roll them up, back and forward in wide circles
 - **Wrists and legs**: stretch out, then flex your wrists and toes
 - **Eyes and breath**: look at the distant mountain and breathe deeply
 
