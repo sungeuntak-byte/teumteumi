@@ -53,10 +53,9 @@ AI가 초안을 순식간에 써 주는 시대입니다. 만드는 속도가 빨
 
 ## 내게 맞는 알림을 고르세요
 
-<img src="images/start.png" width="380" alt="시작 화면에서 함께 움직일 사람과 소리, 작은 창을 고르는 모습">
+<img src="images/start.png" width="380" alt="시작 화면에서 소리와 작은 창을 고르는 모습">
 
 - **조용한 사무실이라면**: 크롬 탭의 찻잔이 차오르고, 쉴 시간이 되면 초록빛으로 숨 쉬듯 움직입니다. (기본값)
-- **함께 움직일 사람**: 시작 버튼 아래에서 여성과 남성 가운데 고르면 쉬는 화면의 그림이 바뀝니다.
 - **소리가 필요하다면**: 시작 버튼 아래에서 「작게」나 「크게」를 누릅니다.
 - **창을 여러 개 띄워 둔다면**: 「다른 창 위에 띄우기」를 누르면 작은 창이 맨 위에 떠 있습니다.
 
@@ -127,7 +126,6 @@ Every 25 minutes, follow the pictures for one minute without leaving your chair.
 ## Choose the reminder that suits you
 
 - **For a quiet office**: a teacup in the browser tab fills up, then glows green and moves as if breathing (default)
-- **Choose who moves with you**: pick 여성 (woman) or 남성 (man) below the Start button
 - **If you need sound**: choose 작게 (soft) or 크게 (loud) below the Start button
 - **If you keep many windows open**: press 다른 창 위에 띄우기 to keep a small window on top
 
