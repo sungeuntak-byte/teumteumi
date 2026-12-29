@@ -206,7 +206,7 @@ body.pip{overflow:hidden;background:#fbf8f2}
 .pip .yes{animation:glow2 3.4s ease-in-out infinite;border:0}@keyframes glow2{0%,100%{box-shadow:0 0 0 2px #c8f29a66,0 0 8px 2px #b9ee8a66}50%{box-shadow:0 0 0 4px #d5f7a8aa,0 0 22px 9px #bdf284cc}}
 @media(max-width:235px),(max-height:140px){.pip .mini{display:none!important}.pip .card[data-v=due] .words{text-align:center;width:auto}}
 .big2{border:0;border-radius:calc(9*var(--u));background:#ee6b06;color:#fff;font-weight:700;padding:calc(8*var(--u)) calc(18*var(--u));font-size:calc(14*var(--u));margin-top:calc(10*var(--u))}
-.news{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;background:#e9f5ef;border:1px solid #c5e2d5;border-radius:14px;padding:9px 12px 9px 18px;margin:12px 0}.news[hidden]{display:none}.news p{margin:0;font-size:15px}.news span{display:flex;gap:8px}.news button{padding:7px 14px;font-size:14px}#newsY{background:#0e8459;border-color:#0e8459;color:#fff}.edition{color:#5b7271;font-size:13px!important}
+.news{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;background:#e9f5ef;border:1px solid #c5e2d5;border-radius:14px;padding:9px 12px 9px 18px;margin:12px 0}.news[hidden]{display:none}.news p{margin:0;font-size:15px}.news button{padding:7px 14px;font-size:14px}.edition{color:#5b7271;font-size:13px!important}
 /* 설정 */
 summary{cursor:pointer;font-weight:700;font-size:17px;padding:15px 18px}
 .in{padding:2px 18px 18px}
@@ -224,7 +224,7 @@ footer{text-align:center;color:#6b8280;font-size:12px;padding:22px 0 8px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
 <h1>틈틈이 쉼표</h1><p class="muted">컴퓨터 앞에 오래 앉아 일하는 분을 위한, 그림 보고 따라 하는 2분 휴식</p>
-<div class="news" id="news" hidden><p><b>새로워졌어요.</b> 이제 50분 일하고 2분 쉬기를 권해 드려요.</p><span><button id="newsY">이대로 바꾸기</button><button id="newsN">쓰던 대로</button></span></div>
+<div class="news" id="news" hidden><p>업데이트되었어요.</p><button id="newsY">확인</button></div>
 <section class="panel home">
  <div class="run">
   <button id="timeB" aria-expanded="false" aria-controls="mins"><small>일하는 시간</small><span id="time" aria-hidden="false">50:00</span><i class="chev" aria-hidden="true"></i></button>
@@ -309,7 +309,7 @@ var ITEMS=[
  {id:'limb',kind:'sit',part:'손목·다리',good:'손목과 다리가 시원해져요',text:'손목과 발끝을 함께 당겼다가 펴요'},
  {id:'gaze',kind:'sit',part:'눈·심호흡',good:'눈도 마음도 편안해져요',text:'화면에서 눈을 떼고 먼 곳을 보며 숨을 쉬어요'},
  {id:'water',kind:'stand',part:'일어나기',good:'일어나서 물 한 모금 채워요',text:'몸 전체를 쭉 펴고 물을 마셔요'}];
-function fresh(){return{minutes:50,rest:2,snooze:5,lead:3,v:4,sound:0,who:'',t1:'',t2:'',off:[],mine:[]}}
+function fresh(){return{minutes:50,rest:2,snooze:5,lead:3,v:5,sound:0,who:'',t1:'',t2:'',off:[],mine:[]}}
 var C=fresh(),R={phase:'ready',end:0,left:0,total:0,snoozed:false,round:0,kind:'sit'},pip=null,peek=0,demo=null,cards=[],audio=null;
 function $(id){return document.getElementById(id)}
 function int(v,a,b){return Number.isInteger(v)&&v>=a&&v<=b}
@@ -318,7 +318,8 @@ function take(s){if(!s||typeof s!=='object')return;if(s.who==='w'||s.who==='m')C
  ['t1','t2'].forEach(function(k){if(typeof s[k]==='string')C[k]=s[k].slice(0,40)});
  if(Array.isArray(s.off))C.off=s.off.filter(function(x){return typeof x==='string'});
  if(Array.isArray(s.mine))C.mine=s.mine.filter(function(x){return x&&typeof x.id==='string'&&typeof x.text==='string'}).map(function(x){return{id:x.id,text:x.text,kind:x.kind==='sit'?'sit':'stand'}}).slice(0,30)}
-function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s){take(s);if(s.v!==4)C.v=3}else for(var i=0;i<OLD.length;i++){var o=JSON.parse(localStorage.getItem(OLD[i]));if(o){take({minutes:o.minutes,rest:o.restMinutes,mine:o.custom});C.v=3;break}}
+var news=0;function fresher(){C.minutes=50;C.rest=2;news=1}
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY));if(s){take(s);if(s.v!==5)fresher()}else for(var i=0;i<OLD.length;i++){var o=JSON.parse(localStorage.getItem(OLD[i]));if(o){take({minutes:o.minutes,rest:o.restMinutes,mine:o.custom});fresher();break}}
  var r=JSON.parse(localStorage.getItem(RUN));if(r&&int(r.round,0,1e9)){R.round=r.round;
   if(r.phase==='focus'&&r.end>Date.now()-6e5&&r.total>0&&r.end-Date.now()<=r.total)R=r;
   else if(r.phase==='paused'&&r.left>0&&r.total>0)R=r}}catch(e){}}
@@ -598,7 +599,7 @@ var goT=0;function endGo(){if(!goAtt)return;clearTimeout(goT);goAtt=0;draw()}
 function goWork(){if(!still.matches){goAtt=performance.now();clearTimeout(goT);goT=setTimeout(endGo,4000)}begin()}
 F.addEventListener('pointerdown',function(){if(goAtt&&performance.now()-goAtt>400)endGo()});
 document.addEventListener('keydown',function(e){if(goAtt&&performance.now()-goAtt>400&&/^(Enter| |Escape)$/.test(e.key)){e.preventDefault();endGo()}});
-function drawFull(v){if(C.v<4&&C.minutes===50&&C.rest===2){C.v=4;save()}$('news').hidden=C.v>3;waterTrack(v);if(goAtt)v='go';var on=v==='due'||v==='rest'||v==='done'||v==='go';if(F.hidden===on){F.hidden=!on;document.querySelector('main').inert=on;document.body.style.overflow=on?'hidden':'';if(on){requestAnimationFrame(pair);lit=false;was='';P=null;from=null;setTimeout(function(){if(v==='due')$('fyes').focus({preventScroll:true,focusVisible:false})},50)}}
+function drawFull(v){$('news').hidden=!news;waterTrack(v);if(goAtt)v='go';var on=v==='due'||v==='rest'||v==='done'||v==='go';if(F.hidden===on){F.hidden=!on;document.querySelector('main').inert=on;document.body.style.overflow=on?'hidden':'';if(on){requestAnimationFrame(pair);lit=false;was='';P=null;from=null;setTimeout(function(){if(v==='due')$('fyes').focus({preventScroll:true,focusVisible:false})},50)}}
  if(!on)return;if(F.dataset.v!==v){F.dataset.v=v}F.classList.toggle('lit',lit||v!=='due');$('fdue').hidden=v!=='due';$('frest').hidden=v!=='rest';$('fdone').hidden=v!=='done';
 
  if(v==='due'){put($('fl1'),C.t1||LINE1);put($('fl2'),C.t2||LINE2());put($('flater'),C.snooze+'분 더 일하기')}
@@ -650,8 +651,7 @@ document.querySelectorAll('#mins [data-m]').forEach(function(b){b.onclick=functi
 
 [['w','여성'],['m','남성']].forEach(function(x){document.querySelector('#who [data-g='+x[0]+']').innerHTML='<svg viewBox="-52 -62 104 106" width="58" fill="none" aria-hidden="true">'+RIG.face(x[0],0,0,1)+'</svg><span>'+x[1]+'</span>'});
 /* 단추 */
-$('newsY').onclick=function(){C.minutes=50;C.rest=2;C.v=4;save();fill();draw();applyLater()};
-$('newsN').onclick=function(){C.v=4;save();draw()};
+$('newsY').onclick=function(){news=0;draw()};
 $('go').onclick=hold;
 $('open').onclick=openPip;
 $('now').onclick=restNow;
@@ -687,7 +687,7 @@ $('addMine').onclick=function(){var t=$('mine').value.trim();if(!t||C.mine.lengt
 $('mine').onkeydown=function(e){if(e.key==='Enter'&&!e.isComposing)$('addMine').click()};
 $('defaults').onclick=function(){if(confirm('모든 항목을 기본값으로 되돌릴까요? 직접 더한 동작도 지워집니다.')){C=fresh();save();fill();draw();applyLater()}};
 
-load();if(C.v<4&&C.minutes===50&&C.rest===2)C.v=4;save();fill();makeCard(document,$('stage'));draw();
+load();save();fill();makeCard(document,$('stage'));draw();
 /* 가려진 탭에서도 느려지지 않도록 별도 일꾼이 시간을 알려 줌 */
 try{wk=new Worker(URL.createObjectURL(new Blob(['var t;function go(m){clearInterval(t);t=setInterval(function(){postMessage(0)},m)}onmessage=function(e){go(e.data)};go(500)'],{type:'text/javascript'})));wk.onmessage=tick;wk.onerror=function(){wk=null;setInterval(tick,500)};wk.postMessage(beat||500)}catch(e){setInterval(tick,500)}
 })();
