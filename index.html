@@ -598,7 +598,7 @@ var goT=0;function endGo(){if(!goAtt)return;clearTimeout(goT);goAtt=0;draw()}
 function goWork(){if(!still.matches){goAtt=performance.now();clearTimeout(goT);goT=setTimeout(endGo,4000)}begin()}
 F.addEventListener('pointerdown',function(){if(goAtt&&performance.now()-goAtt>400)endGo()});
 document.addEventListener('keydown',function(e){if(goAtt&&performance.now()-goAtt>400&&/^(Enter| |Escape)$/.test(e.key)){e.preventDefault();endGo()}});
-function drawFull(v){$('news').hidden=C.v>3;waterTrack(v);if(goAtt)v='go';var on=v==='due'||v==='rest'||v==='done'||v==='go';if(F.hidden===on){F.hidden=!on;document.querySelector('main').inert=on;document.body.style.overflow=on?'hidden':'';if(on){requestAnimationFrame(pair);lit=false;was='';P=null;from=null;setTimeout(function(){if(v==='due')$('fyes').focus({preventScroll:true,focusVisible:false})},50)}}
+function drawFull(v){if(C.v<4&&C.minutes===50&&C.rest===2){C.v=4;save()}$('news').hidden=C.v>3;waterTrack(v);if(goAtt)v='go';var on=v==='due'||v==='rest'||v==='done'||v==='go';if(F.hidden===on){F.hidden=!on;document.querySelector('main').inert=on;document.body.style.overflow=on?'hidden':'';if(on){requestAnimationFrame(pair);lit=false;was='';P=null;from=null;setTimeout(function(){if(v==='due')$('fyes').focus({preventScroll:true,focusVisible:false})},50)}}
  if(!on)return;if(F.dataset.v!==v){F.dataset.v=v}F.classList.toggle('lit',lit||v!=='due');$('fdue').hidden=v!=='due';$('frest').hidden=v!=='rest';$('fdone').hidden=v!=='done';
 
  if(v==='due'){put($('fl1'),C.t1||LINE1);put($('fl2'),C.t2||LINE2());put($('flater'),C.snooze+'분 더 일하기')}
@@ -657,7 +657,7 @@ $('open').onclick=openPip;
 $('now').onclick=restNow;
 $('again').onclick=function(){R.phase='ready';R.snoozed=false;peek=0;keep();draw()};
 $('peek').onclick=function(){peek=Date.now()+30000;draw()};
-document.querySelectorAll('#len button').forEach(function(b){b.onclick=function(){C.rest=Number(b.dataset.n);C.v=4;save();draw()}});
+document.querySelectorAll('#len button').forEach(function(b){b.onclick=function(){C.rest=Number(b.dataset.n);save();draw()}});
 document.querySelectorAll('#who button').forEach(function(b){b.onclick=function(){C.who=b.dataset.g;save();draw()}});
 document.querySelectorAll('#sound button').forEach(function(b){b.onclick=function(){C.sound=Number(b.dataset.s);save();ready();draw();if(C.sound)beep()}});
 /* 새로 고친 뒤에도 화면을 한 번 누르면 소리가 준비됨 */
@@ -678,7 +678,7 @@ function fill(){['minutes','t1','t2'].forEach(function(k){$(k).value=C[k]});$('t
   if(x.good){var w=document.createElement('button');w.textContent='보기';w.setAttribute('aria-label',x.part+' 동작 보기');w.onclick=function(e){e.preventDefault();demo={it:x,t:Date.now()};draw();setTimeout(function(){$('fwork').focus({preventScroll:true})},60)};l.append(w)}
   if(!x.good){var b=document.createElement('button');b.textContent='삭제';b.setAttribute('aria-label',x.text+' 삭제');b.onclick=function(e){e.preventDefault();C.mine=C.mine.filter(function(o){return o.id!==x.id});save();fill();draw()};l.append(b)}h.append(l)})})}
 [['minutes',1,240]].forEach(function(k){var e=$(k[0]);
- function set(n){if(n===C[k[0]])return;C[k[0]]=n;C.v=4;put($('applied'),'');save();draw();applyLater()}
+ function set(n){if(n===C[k[0]])return;C[k[0]]=n;put($('applied'),'');save();draw();applyLater()}
  e.oninput=function(){var n=Number(e.value);if(e.value&&int(n,k[1],k[2]))set(n)};
  e.onchange=function(){var n=Math.round(Number(e.value));if(!e.value||!isFinite(n))n=C[k[0]];n=Math.min(k[2],Math.max(k[1],n));e.value=n;set(n)}});
 
