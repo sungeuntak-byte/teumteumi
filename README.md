@@ -86,89 +86,15 @@ AI가 초안을 순식간에 써 주는 시대입니다. 만드는 속도가 빨
 <details>
 <summary><b>English</b></summary>
 
-# Teumteumi Shimpyo: A Comma in Your Day
-
 **A one-minute follow-along break for people who sit at a computer all day**
 
-**Just watch the moving pictures and do the same.** One minute in your chair is enough.
+*Teumteumi* means "in the small gaps of the day," and *shimpyo* is a comma, literally a "rest mark." The app is in Korean, but the moving pictures are easy to follow.
 
-*Teumteumi* means "in the small gaps of the day," and *shimpyo* is a comma, literally a "rest mark."
+- **Moving pictures instead of instructions**: move along at the same pace, and in about a minute you have cared for everything from your back to your eyes
+- **A reminder that never rushes you**: with no sound, the icon in the browser tab slowly stretches. Busy? Postpone or skip it
+- **A break like a little story**: your office opens into a forest, and you come back to your desk refreshed
 
-### 👉 [Try it now](https://sungeuntak-byte.github.io/teumteumi/)
-
-Nothing to install and no sign-up. Open it in Chrome on your laptop or desktop, press 시작 (Start) and carry on working in another tab. The app is in Korean, but the moving pictures are easy to follow.
-
-## Watch, and do the same
-
-Often we skip a break not because we don't know how to rest, but because remembering what to do is one more chore. So Teumteumi Shimpyo **shows you instead of telling you.**
-
-- **The character moves first.** It straightens its back, turns its head and rolls its shoulders. Just move along at the same pace.
-- **Arrows point the way.** They stretch and turn with the body, so you can see at a glance which way to go.
-- **You can follow the breathing, too.** Breathe in as the character's belly rises, and out as it falls.
-- **One movement flows into the next.** In about a minute you have cared for everything from your back to your eyes. Want a particular movement? Press its name.
-
-## Because I want us to stay well, together, for a long time
-
-When we are absorbed in work, hours slip by. Only when our shoulders ache and our eyes feel dry do we think, "I should have taken a break."
-
-I first made this to look after myself. Then I thought of my family, friends and colleagues who also spend most of the day in a chair. I keep refining and sharing it **in the hope that the people I care about will stay healthy.**
-
-So this timer does not nag. It reminds you gently, so that the thought feels like your own: "Oh, right. Time to rest."
-
-## Your body is working even while you sit
-
-At a computer we seem to be still, yet the neck drifts forward, the shoulders round and the back bends for hours. The wrist on the mouse and the eyes on the screen get no rest either. The longer one posture lasts, **the more strain builds up in our muscles and joints.**
-
-We rarely notice until it hurts. That is why **moving briefly and often, before the pain comes,** is worth more than one long rest after it.
-
-## What you see when you step back
-
-A break is more than a pause from work. It is also a chance **to see the work again.**
-
-Buried in a task, we miss the awkward sentence we just wrote, or the wrong turn we took at the beginning. Look away for a moment, and you come back able to see your work as someone else might. Rest gives you **a third perspective.**
-
-AI can now draft in seconds. The faster things are made, **the more it matters that a person checks and judges what is right.** Good review often begins with stepping back, not with staring at the screen longer.
-
-> One minute of rest does not slow your work down. It cares for your body and refreshes the way you see.
-
-## Each break is a little story
-
-Work for 25 minutes, then rest for one: your office opens into a forest, and the scene carries you all the way back to work.
-
-1. **A signal that looks like you.** The character starts out full of energy and droops only as break time draws near.
-2. **The office opens into a forest.** Press 좋아! (Okay!) and straighten your back. The desk fades away, and leaves drift through the trees.
-3. **The moment your energy returns.** After a sip of water, the character becomes a little hero in a cape. Take a moment to enjoy the feeling.
-4. **Back to work, with a spring in your step.** Press 일 시작 (Start work) and the character strides to the desk. The next session begins only then.
-
-## One minute, from your back to your eyes
-
-- **Back**: straighten up, clasp your hands behind your head, then turn and lean to each side
-- **Neck**: turn slowly from side to side, then lift your shoulders toward your ears and let them drop
-- **Shoulders**: roll them up, back and forward in wide circles
-- **Wrists and legs**: stretch out, then flex your wrists and toes together
-- **Eyes and breath**: look into the distance with your hands on your belly. Let it rise as you breathe in, then breathe out slowly
-- **Stand up**: stretch your whole body and have a sip of water
-
-## It never rushes you
-
-- Busy right now? Press 5분 더 일하기 (5 more minutes) or 이번엔 건너뛰기 (skip this one).
-- Work does not restart by itself. The timer waits until you press 일 시작 (Start work), and that button appears only after you have had time to enjoy the rest.
-
-## Make it yours in one tap
-
-- **Work time**: press the large number and choose 15, 25, 40 or 50 minutes
-- **Rest time**: 가볍게 (light, about 1 minute), 여유롭게 (relaxed, about 2) or 충분히 (full, about 3)
-- **Character**: 여성 (woman) or 남성 (man)
-- **For a quiet office**: with no sound at all, the icon in the browser tab turns orange and slowly stretches (default)
-- **If you need sound**: choose 작게 (soft) or 크게 (loud)
-- **If you keep many windows open**: press 다른 창 위에 띄우기 to keep a small window on top, with the moving pictures inside
-
-## Good to know
-
-- It is made for use while you work on a laptop or desktop. It also opens on a phone, but it can remind you only while the screen is on.
-- Your settings stay in your browser and are not sent anywhere.
-- These are light movements to help you rest, not medical treatment. If you feel pain, numbness or dizziness, please skip that movement.
-- The small window works in Chrome on a computer, and needs to be opened again each time you restart Chrome.
+Nothing to install and no sign-up. Open it in Chrome on your computer, press 시작 (Start) and carry on working in another tab. These are light movements, not medical treatment. If you feel pain, numbness or dizziness, please skip that movement.
 
 </details>
 
