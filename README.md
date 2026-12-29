@@ -1,10 +1,10 @@
 # 틈틈이 쉼표
 
-**컴퓨터 앞에 오래 앉아 일하는 분을 위한, 그림 보고 따라 하는 1분 휴식**
+**컴퓨터 앞에 오래 앉아 일하는 분을 위한, 그림 보고 따라 하는 2분 휴식**
 
 [![틈틈이 쉼표](images/flow.gif)](https://sungeuntak-byte.github.io/teumteumi/)
 
-- **설명 대신 움직이는 그림**: 같은 빠르기로 따라 하면 1분에 허리부터 눈까지 챙깁니다.
+- **설명 대신 움직이는 그림**: 같은 빠르기로 따라 하면 2분에 허리부터 눈까지 챙깁니다.
 - **재촉하지 않는 알림**: 소리 없이 탭의 아이콘이 기지개를 켭니다. 바쁘면 미루거나 건너뛰어도 됩니다.
 - **한 편의 이야기 같은 쉼**: 사무실이 숲으로 열리고, 기운을 채워 다시 자리로 돌아옵니다.
 
@@ -27,14 +27,14 @@
 
 AI가 초안을 순식간에 써 주는 시대입니다. 만드는 속도가 빨라질수록 **무엇이 맞는지 살피고 판단하는 일**은 사람에게 더 중요해집니다. 좋은 검토는 화면에 더 오래 붙어 있을 때보다, 한 발짝 물러섰다 돌아올 때 시작됩니다.
 
-> 1분의 쉼은 일을 늦추지 않습니다. 몸을 지키고, 일을 보는 눈을 새롭게 합니다.
+> 2분의 쉼은 일을 늦추지 않습니다. 몸을 지키고, 일을 보는 눈을 새롭게 합니다.
 
 </details>
 
 <details>
-<summary><b>쉬는 1분 미리 보기</b></summary>
+<summary><b>쉬는 2분 미리 보기</b></summary>
 
-25분 일하고 1분, 사무실이 숲으로 열립니다. 기운을 채워 다시 일을 시작하기까지 한 장면처럼 이어집니다.
+50분 일하고 2분, 사무실이 숲으로 열립니다. 기운을 채워 다시 일을 시작하기까지 한 장면처럼 이어집니다.
 
 | | |
 |---|---|
@@ -62,8 +62,8 @@ AI가 초안을 순식간에 써 주는 시대입니다. 만드는 속도가 빨
 
 ![일하는 시간, 쉬는 시간, 사용하는 사람, 소리, 작은 창을 고르는 첫 화면](images/start.png)
 
-- **일하는 시간**: 큰 숫자를 누르면 15·25·40·50분으로 바로 바뀝니다. 타이머가 가는 중에 바꿔도 이미 일한 시간은 그대로 셉니다.
-- **쉬는 시간**: 가볍게(약 1분), 여유롭게(약 2분), 충분히(약 3분) 가운데 고릅니다.
+- **일하는 시간**: 처음에는 50분입니다. 큰 숫자를 누르면 15·25·40·50분으로 바로 바뀝니다. 타이머가 가는 중에 바꿔도 이미 일한 시간은 그대로 셉니다.
+- **쉬는 시간**: 가볍게(약 1분), 여유롭게(약 2분), 충분히(약 3분) 가운데 고릅니다. 처음에는 「여유롭게」입니다.
 - **사용하는 사람**: 여성과 남성 가운데 고르면 그 사람이 함께 움직입니다.
 - **조용한 사무실이라면**: 소리 없이, 크롬 탭의 아이콘이 주황빛으로 바뀌고 천천히 기지개를 켭니다. (기본값)
 - **소리가 필요하다면**: 「작게」나 「크게」를 누릅니다.
@@ -105,11 +105,11 @@ AI가 초안을 순식간에 써 주는 시대입니다. 만드는 속도가 빨
 <details>
 <summary><b>English</b></summary>
 
-**A one-minute follow-along break for people who sit at a computer all day**
+**A two-minute follow-along break for people who sit at a computer all day**
 
 *Teumteumi* means "in the small gaps of the day," and *shimpyo* is a comma, literally a "rest mark." The app is in Korean, but the moving pictures are easy to follow.
 
-- **Moving pictures instead of instructions**: move along at the same pace, and in about a minute you have cared for everything from your back to your eyes
+- **Moving pictures instead of instructions**: move along at the same pace, and in about two minutes you have cared for everything from your back to your eyes
 - **A reminder that never rushes you**: with no sound, the icon in the browser tab slowly stretches. Busy? Postpone or skip it
 - **A break like a little story**: your office opens into a forest, and you come back to your desk refreshed
 
