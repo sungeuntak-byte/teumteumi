@@ -1,6 +1,6 @@
 # 틈틈이 쉼표
 
-**컴퓨터 앞에 오래 앉아 일하는 분을 위한, 그림 보고 따라 하는 2분 휴식**
+**오래 앉아 일하다가 그림 보며 스트레칭하고 기운 내기**
 
 [![틈틈이 쉼표](images/flow.gif)](https://sungeuntak-byte.github.io/teumteumi/)
 
@@ -105,7 +105,7 @@ AI가 초안을 순식간에 써 주는 시대입니다. 만드는 속도가 빨
 <details>
 <summary><b>English</b></summary>
 
-**A two-minute follow-along break for people who sit at a computer all day**
+**Been sitting at work for a while? Stretch along with the pictures and feel refreshed**
 
 *Teumteumi* means "in the small gaps of the day," and *shimpyo* is a comma, literally a "rest mark." The app is in Korean, but the moving pictures are easy to follow.
 
